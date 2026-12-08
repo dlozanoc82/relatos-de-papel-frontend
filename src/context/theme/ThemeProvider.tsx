@@ -1,47 +1,41 @@
-import { useEffect, useState } from 'react';
-import type { ReactNode } from 'react';
-import { ThemeContext } from './ThemeContext';
-import type { Theme } from './ThemeContext';
+import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
+import { ThemeContext } from "./ThemeContext";
+import type { Theme } from "./ThemeContext";
 
 interface ThemeProviderProps {
-    children: ReactNode;
+  children: ReactNode;
 }
 
-const STORAGE_KEY = 'relatos-de-papel-theme';
+const STORAGE_KEY = "relatos-de-papel-theme";
 
 function getInitialTheme(): Theme {
-    const savedTheme = localStorage.getItem(STORAGE_KEY);
+  const savedTheme = localStorage.getItem(STORAGE_KEY);
 
-    if (savedTheme === 'light' || savedTheme === 'dark') {
-        return savedTheme;
-    }
+  if (savedTheme === "light" || savedTheme === "dark") {
+    return savedTheme;
+  }
 
-    const prefersDark = window.matchMedia(
-        '(prefers-color-scheme: dark)'
-    ).matches;
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
-    return prefersDark ? 'dark' : 'light';
+  return prefersDark ? "dark" : "light";
 }
 
-export function ThemeProvider({children, }: ThemeProviderProps){
-    const [theme, setTheme] = useState<Theme>(getInitialTheme);
+export function ThemeProvider({ children }: ThemeProviderProps) {
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
-    useEffect(() => {
-        document.documentElement.dataset.theme = theme;
-        localStorage.setItem(STORAGE_KEY, theme);
-    }, [theme]);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem(STORAGE_KEY, theme);
+  }, [theme]);
 
-    function toggleTheme() {
-        setTheme((previousTheme) =>
-            previousTheme === 'light' ? 'dark' : 'light'
-        );
-    }
+  function toggleTheme() {
+    setTheme((previousTheme) => (previousTheme === "light" ? "dark" : "light"));
+  }
 
-    return (
-        <ThemeContext.Provider
-            value={{ theme, setTheme, toggleTheme }}
-        >
-            {children}
-        </ThemeContext.Provider>
-    );
+  return (
+    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
 }
