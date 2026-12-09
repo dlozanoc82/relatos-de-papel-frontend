@@ -20,6 +20,7 @@
 @import "./components/navbar.css";
 @import "./components/footer.css";
 @import "./components/hero-carousel.css";
+@import "./components/benefits-section.css";
 
 /* Dark Mode */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

@@ -2,11 +2,11 @@ import newArrivalsDesktop from "../assets/images/banners/desktop/new-arrivals.we
 import classicBooksDesktop from "../assets/images/banners/desktop/classic-books.webp";
 import digitalLibraryDesktop from "../assets/images/banners/desktop/digital-library.webp";
 import giftBooksDesktop from "../assets/images/banners/desktop/gift-books.webp";
-
 import newArrivalsMobile from "../assets/images/banners/mobile/new-arrivals.webp";
 import classicBooksMobile from "../assets/images/banners/mobile/classic-books.webp";
 import digitalLibraryMobile from "../assets/images/banners/mobile/digital-library.webp";
 import giftBooksMobile from "../assets/images/banners/mobile/gift-books.webp";
+import { BookOpen, LibraryBig, ShieldCheck, Smartphone } from "lucide-react";
 
 export const HERO_SLIDES = [
   {
@@ -48,5 +48,32 @@ export const HERO_SLIDES = [
     desktopImage: giftBooksDesktop,
     mobileImage: giftBooksMobile,
     path: "/books",
+  },
+];
+
+export const BENEFITS = [
+  {
+    id: "book-formats",
+    icon: BookOpen,
+    title: "Libros físicos y digitales",
+    description: "Disfruta la lectura en tu formato favorito.",
+  },
+  {
+    id: "book-variety",
+    icon: LibraryBig,
+    title: "Variedad literaria",
+    description: "Descubre libros para todos los gustos.",
+  },
+  {
+    id: "secure-shopping",
+    icon: ShieldCheck,
+    title: "Compra segura",
+    description: "Disfruta una experiencia de compra confiable.",
+  },
+  {
+    id: "digital-reading",
+    icon: Smartphone,
+    title: "Lectura sin límites",
+    description: "Accede a tus libros digitales desde cualquier lugar.",
   },
 ];

@@ -1,0 +1,40 @@
+@layer components {
+  /* Benefits Section */
+  .benefits-section {
+    @apply border-b border-border bg-surface
+        py-6 md:py-8;
+  }
+
+  /* Benefits Grid */
+  .benefits-grid {
+    @apply grid grid-cols-1 gap-6
+        sm:grid-cols-2 lg:grid-cols-4;
+  }
+
+  /* Benefit Item */
+  .benefit-item {
+    @apply flex items-center gap-4
+    sm:flex-col sm:text-center;
+  }
+
+  /* Benefit Icon */
+  .benefit-icon {
+    @apply size-9 shrink-0 text-primary
+        lg:size-10;
+  }
+
+  /* Benefit Content */
+  .benefit-content {
+    @apply flex flex-col gap-1;
+  }
+
+  .benefit-title {
+    @apply font-body text-sm font-semibold
+        text-foreground lg:text-base;
+  }
+
+  .benefit-description {
+    @apply text-xs leading-relaxed
+        text-muted lg:text-sm;
+  }
+}
