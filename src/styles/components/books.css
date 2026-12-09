@@ -1,0 +1,86 @@
+@layer components {
+  /* Book Grid */
+  .book-grid {
+    @apply grid auto-rows-fr grid-cols-2 items-stretch
+        gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4;
+  }
+
+  /* Book Card */
+  .book-card {
+    @apply flex h-full min-w-0 flex-col overflow-hidden
+        rounded-card border border-border bg-surface
+        transition-shadow duration-300
+        hover:shadow-card;
+  }
+
+  /* Book Cover */
+  .book-card-cover {
+    @apply flex aspect-[4/5] items-center justify-center
+        overflow-hidden bg-surface-hover p-4 sm:p-6;
+  }
+
+  .book-card-image {
+    @apply h-full w-full object-contain
+        transition-transform duration-300;
+  }
+
+  .book-card-cover:hover .book-card-image {
+    @apply scale-[1.03];
+  }
+
+  /* Book Content */
+  .book-card-content {
+    @apply flex flex-1 flex-col gap-2
+        p-3 sm:p-4;
+  }
+
+  .book-card-format {
+    @apply flex items-center gap-1.5
+        text-xs font-medium text-primary;
+  }
+
+  .book-card-title {
+    @apply h-10 line-clamp-2 font-body
+        text-sm font-semibold leading-5 text-foreground
+        sm:h-12 sm:text-base sm:leading-6;
+  }
+
+  .book-card-author {
+    @apply h-10 line-clamp-2 text-xs
+        leading-5 text-muted sm:text-sm;
+  }
+
+  .book-card-edition {
+    @apply h-5 truncate text-xs leading-5 text-muted;
+  }
+
+  /* Book Footer */
+  .book-card-footer {
+    @apply mt-auto flex flex-col gap-3 pt-3;
+  }
+
+  .book-card-price {
+    @apply whitespace-nowrap text-lg font-bold
+        leading-7 text-primary sm:text-xl;
+  }
+
+  .book-card-button {
+    @apply flex min-h-11 w-full items-center
+        justify-center rounded-button bg-primary
+        px-2 py-2 text-center text-sm font-semibold
+        text-on-primary transition-colors duration-200
+        hover:bg-primary-hover;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .book-card,
+    .book-card-image,
+    .book-card-button {
+      transition: none;
+    }
+
+    .book-card-cover:hover .book-card-image {
+      transform: none;
+    }
+  }
+}

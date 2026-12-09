@@ -1,12 +1,10 @@
 @layer components {
   /* UI Components */
-
   .ui-container {
     @apply mx-auto w-full max-w-7xl
     px-4 md:px-10 lg:px-12 xl:px-8;
   }
   /* Icon Button */
-
   .ui-icon-button {
     @apply inline-flex size-10 shrink-0 items-center
         justify-center rounded-button text-foreground
@@ -15,7 +13,6 @@
   }
 
   /* Logo */
-
   .logo {
     @apply inline-flex shrink-0 items-center gap-2 text-primary;
   }
@@ -28,5 +25,27 @@
   .logo-subtitle {
     @apply hidden text-[10px] font-medium tracking-widest
         text-muted uppercase sm:block;
+  }
+
+  /* Section Heading */
+  .section-heading {
+    @apply mx-auto flex  flex-col
+    items-center gap-1 text-center;
+  }
+
+  .section-heading-eyebrow {
+    @apply text-xs font-semibold uppercase
+    tracking-widest text-primary;
+  }
+
+  .section-heading-title {
+    @apply font-heading text-3xl font-bold
+    leading-tight text-foreground
+    md:text-4xl lg:text-5xl;
+  }
+
+  .section-heading-description {
+    @apply max-w-xl text-sm leading-relaxed
+    text-muted md:text-base;
   }
 }

@@ -77,3 +77,18 @@ export const BENEFITS = [
     description: "Accede a tus libros digitales desde cualquier lugar.",
   },
 ];
+
+export const BOOK_SHOWCASE_TABS = [
+  {
+    id: "new-arrivals",
+    label: "Novedades",
+  },
+  {
+    id: "best-sellers",
+    label: "Más vendidos",
+  },
+  {
+    id: "recommended",
+    label: "Recomendados",
+  },
+];

@@ -1,0 +1,55 @@
+@layer components {
+  /* Book Showcase */
+
+  .book-showcase {
+    @apply bg-background py-12
+        md:py-16 lg:py-20;
+  }
+
+  .book-showcase-content {
+    @apply flex flex-col gap-8;
+  }
+
+  /* Showcase Tabs */
+
+  .book-showcase-tabs {
+    @apply mx-auto grid w-full max-w-md
+        grid-cols-3 gap-1 rounded-card
+        border border-border bg-surface p-1;
+  }
+
+  .book-showcase-tab {
+    @apply flex min-h-11 items-center justify-center
+        rounded-button px-2 py-2 text-center
+        text-xs font-medium text-muted
+        transition-colors duration-200
+        hover:bg-surface-hover hover:text-primary
+        sm:px-4 sm:text-sm;
+  }
+
+  .book-showcase-tab[aria-pressed="true"] {
+    @apply bg-primary font-semibold text-on-primary;
+  }
+
+  /* Showcase Footer */
+
+  .book-showcase-footer {
+    @apply flex justify-center;
+  }
+
+  .book-showcase-link {
+    @apply inline-flex min-h-12 items-center
+        justify-center gap-2 rounded-button
+        border border-primary px-6 py-3
+        text-sm font-semibold text-primary
+        transition-colors duration-200
+        hover:bg-primary hover:text-on-primary;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .book-showcase-tab,
+    .book-showcase-link {
+      transition: none;
+    }
+  }
+}

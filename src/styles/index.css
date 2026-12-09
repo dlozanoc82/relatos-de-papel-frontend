@@ -21,6 +21,9 @@
 @import "./components/footer.css";
 @import "./components/hero-carousel.css";
 @import "./components/benefits-section.css";
+@import "./components/books.css";
+@import "./components/books.css";
+@import "./components/book-showcase.css";
 
 /* Dark Mode */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
