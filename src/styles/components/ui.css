@@ -48,4 +48,145 @@
     @apply max-w-xl text-sm leading-relaxed
     text-muted md:text-base;
   }
+
+  /* ==============================
+   BUTTON
+   ============================== */
+
+  .ui-button {
+    @apply inline-flex shrink-0 items-center justify-center
+    gap-2 rounded-button text-center font-semibold;
+
+    --button-background: var(--ui-button-primary);
+    --button-hover: var(--ui-button-primary-hover);
+    --button-text: var(--ui-button-primary-text);
+    --button-border: transparent;
+
+    min-height: var(--ui-control-height-md);
+    padding-inline: var(--ui-control-padding-md);
+    padding-block: 0.5rem;
+    font-size: var(--ui-control-text-md);
+
+    background-color: var(--button-background);
+    color: var(--button-text);
+    border: var(--ui-control-border-width) solid var(--button-border);
+
+    transition:
+      background-color var(--ui-control-transition),
+      border-color var(--ui-control-transition),
+      color var(--ui-control-transition),
+      opacity var(--ui-control-transition);
+  }
+
+  .ui-button-label {
+    @apply leading-tight;
+  }
+
+  .ui-button-icon {
+    @apply inline-flex shrink-0 items-center justify-center;
+  }
+
+  .ui-button-icon > svg,
+  .ui-button-spinner {
+    @apply size-5 shrink-0;
+  }
+
+  /* ==============================
+   BUTTON SIZES
+   ============================== */
+
+  .ui-button[data-size="sm"] {
+    min-height: var(--ui-control-height-sm);
+    padding-inline: var(--ui-control-padding-sm);
+    font-size: var(--ui-control-text-sm);
+  }
+
+  .ui-button[data-size="sm"] .ui-button-icon > svg,
+  .ui-button[data-size="sm"] .ui-button-spinner {
+    @apply size-4;
+  }
+
+  .ui-button[data-size="lg"] {
+    min-height: var(--ui-control-height-lg);
+    padding-inline: var(--ui-control-padding-lg);
+    font-size: var(--ui-control-text-lg);
+  }
+
+  .ui-button[data-full-width="true"] {
+    @apply w-full;
+  }
+
+  /* ==============================
+   BUTTON VARIANTS
+   ============================== */
+
+  .ui-button[data-variant="secondary"] {
+    --button-background: var(--ui-button-secondary);
+    --button-hover: var(--ui-button-secondary-hover);
+    --button-text: var(--ui-button-secondary-text);
+  }
+
+  .ui-button[data-variant="outline"] {
+    --button-background: transparent;
+    --button-hover: var(--ui-button-ghost-hover);
+    --button-text: var(--ui-button-outline);
+    --button-border: var(--ui-button-outline);
+  }
+
+  .ui-button[data-variant="ghost"] {
+    --button-background: transparent;
+    --button-hover: var(--ui-button-ghost-hover);
+    --button-text: var(--ui-button-outline);
+  }
+
+  .ui-button[data-variant="danger"] {
+    --button-background: var(--ui-button-danger);
+    --button-hover: var(--ui-button-danger-hover);
+    --button-text: var(--ui-button-danger-text);
+  }
+
+  .ui-button[data-variant="inverse"] {
+    --button-background: var(--ui-button-inverse);
+    --button-hover: var(--ui-button-inverse-hover);
+    --button-text: var(--ui-button-inverse-text);
+  }
+
+  /* ==============================
+   BUTTON STATES
+   ============================== */
+
+  .ui-button:hover:not(:disabled) {
+    background-color: var(--button-hover);
+  }
+
+  .ui-button:focus-visible {
+    outline: var(--ui-control-focus-width) solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .ui-button:disabled {
+    @apply cursor-not-allowed;
+
+    opacity: var(--ui-control-disabled-opacity);
+  }
+
+  .ui-button[data-loading="true"] {
+    @apply cursor-wait;
+
+    opacity: 0.8;
+  }
+
+  .ui-button-spinner {
+    @apply animate-spin;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-button {
+      transition: none;
+    }
+
+    .ui-button-spinner {
+      animation: none;
+    }
+  }
 }

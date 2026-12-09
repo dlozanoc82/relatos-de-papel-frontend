@@ -1,99 +1,196 @@
 /* LIGHT THEME */
 :root {
-    color-scheme: light;
+  color-scheme: light;
 
-    /* Brand */
-    --ui-primary: #78350f;
-    --ui-primary-hover: #92400e;
-    --ui-secondary: #b45309;
-    --ui-accent: #d97706;
-    --ui-on-primary: #ffffff;
+  /* Brand */
+  --ui-primary: #78350f;
+  --ui-primary-hover: #92400e;
+  --ui-secondary: #b45309;
+  --ui-accent: #d97706;
+  --ui-on-primary: #ffffff;
 
-    /* Surfaces */
-    --ui-background: #faf7f2;
-    --ui-surface: #ffffff;
-    --ui-surface-hover: #f5f5f4;
-    --ui-border: #e7e5e4;
+  /* Surfaces */
+  --ui-background: #faf7f2;
+  --ui-surface: #ffffff;
+  --ui-surface-hover: #f5f5f4;
+  --ui-border: #e7e5e4;
 
-    /* Text */
-    --ui-foreground: #292524;
-    --ui-muted: #78716c;
+  /* Text */
+  --ui-foreground: #292524;
+  --ui-muted: #78716c;
 
-    /* Status */
-    --ui-success: #15803d;
-    --ui-warning: #b45309;
-    --ui-error: #dc2626;
-    --ui-info: #2563eb;
+  /* Status */
+  --ui-success: #15803d;
+  --ui-warning: #b45309;
+  --ui-error: #dc2626;
+  --ui-info: #2563eb;
 
-    /* Shadows */
-    --ui-shadow-card: 0 2px 8px rgb(0 0 0 / 0.08);
+  /* Shadows */
+  --ui-shadow-card: 0 2px 8px rgb(0 0 0 / 0.08);
+
+  /* FORM CONTROLS */
+  --ui-input-background: var(--ui-surface);
+  --ui-input-text: var(--ui-foreground);
+  --ui-input-placeholder: var(--ui-muted);
+  --ui-input-border: var(--ui-border);
+  --ui-input-focus: var(--ui-primary);
+  --ui-input-error: var(--ui-error);
+  --ui-input-disabled: var(--ui-surface-hover);
+  --ui-input-icon: var(--ui-muted);
+
+  /* Checkbox */
+  --ui-checkbox-background: var(--ui-surface);
+  --ui-checkbox-border: var(--ui-muted);
+  --ui-checkbox-checked: var(--ui-primary);
+  --ui-checkbox-checkmark: var(--ui-on-primary);
+
+  --ui-checkbox-size-sm: 1rem;
+  --ui-checkbox-size-md: var(--ui-checkbox-size);
+  --ui-checkbox-size-lg: 1.375rem;
+
+  --ui-checkbox-inverse-background: transparent;
+  --ui-checkbox-inverse-border: #f1dfce;
+  --ui-checkbox-inverse-checked: #f5e6cb;
+  --ui-checkbox-inverse-checkmark: #78350f;
+  --ui-checkbox-inverse-label: #f1dfce;
+
+  /* Form feedback */
+  --ui-form-label: var(--ui-foreground);
+  --ui-form-description: var(--ui-muted);
+  --ui-form-error: var(--ui-error);
+
+  /* BUTTONS */
+  --ui-button-primary: var(--ui-primary);
+  --ui-button-primary-hover: var(--ui-primary-hover);
+  --ui-button-primary-text: var(--ui-on-primary);
+
+  --ui-button-secondary: var(--ui-surface-hover);
+  --ui-button-secondary-hover: var(--ui-border);
+  --ui-button-secondary-text: var(--ui-foreground);
+
+  --ui-button-outline: var(--ui-primary);
+  --ui-button-ghost-hover: var(--ui-surface-hover);
+
+  --ui-button-danger: #b91c1c;
+  --ui-button-danger-hover: #991b1b;
+  --ui-button-danger-text: #ffffff;
+
+  --ui-button-inverse: #f5e6cb;
+  --ui-button-inverse-hover: #e5c58f;
+  --ui-button-inverse-text: #78350f;
+
+  /* CONTROL DIMENSIONS */
+  --ui-control-height-sm: 2.25rem;
+  --ui-control-height-md: 2.75rem;
+  --ui-control-height-lg: 3.25rem;
+
+  --ui-control-padding-sm: 0.75rem;
+  --ui-control-padding-md: 1rem;
+  --ui-control-padding-lg: 1.25rem;
+
+  --ui-control-text-sm: 0.875rem;
+  --ui-control-text-md: 0.875rem;
+  --ui-control-text-lg: 1rem;
+
+  --ui-control-border-width: 1px;
+  --ui-control-focus-width: 2px;
+  --ui-control-disabled-opacity: 0.5;
+  --ui-control-transition: 200ms;
+
+  --ui-checkbox-size: 1.125rem;
+  --ui-checkbox-radius: 0.25rem;
+
+  /* NEWSLETTER */
+  --ui-newsletter-background: var(--ui-primary);
+  --ui-newsletter-border: transparent;
+  --ui-newsletter-title: #ffffff;
+  --ui-newsletter-eyebrow: #f5d6a8;
+  --ui-newsletter-description: #f1dfce;
+  --ui-newsletter-feedback: #bbf7d0;
 }
 
 /* DARK THEME */
 [data-theme="dark"] {
-    color-scheme: dark;
+  color-scheme: dark;
 
-    /* Brand */
-    --ui-primary: #fbbf24;
-    --ui-primary-hover: #f59e0b;
-    --ui-secondary: #fcd34d;
-    --ui-accent: #f59e0b;
-    --ui-on-primary: #1c1917;
+  /* Brand */
+  --ui-primary: #fbbf24;
+  --ui-primary-hover: #f59e0b;
+  --ui-secondary: #fcd34d;
+  --ui-accent: #f59e0b;
+  --ui-on-primary: #1c1917;
 
-    /* Surfaces */
-    --ui-background: #141210;
-    --ui-surface: #211e1a;
-    --ui-surface-hover: #292524;
-    --ui-border: #44403c;
+  /* Surfaces */
+  --ui-background: #141210;
+  --ui-surface: #211e1a;
+  --ui-surface-hover: #292524;
+  --ui-border: #44403c;
 
-    /* Text */
-    --ui-foreground: #f5f5f4;
-    --ui-muted: #a8a29e;
+  /* Text */
+  --ui-foreground: #f5f5f4;
+  --ui-muted: #a8a29e;
 
-    /* Status */
-    --ui-success: #4ade80;
-    --ui-warning: #fbbf24;
-    --ui-error: #f87171;
-    --ui-info: #60a5fa;
+  /* Status */
+  --ui-success: #4ade80;
+  --ui-warning: #fbbf24;
+  --ui-error: #f87171;
+  --ui-info: #60a5fa;
 
-    /* Shadows */
-    --ui-shadow-card: 0 2px 8px rgb(0 0 0 / 0.35);
+  /* Shadows */
+  --ui-shadow-card: 0 2px 8px rgb(0 0 0 / 0.35);
+
+  --ui-button-inverse: var(--ui-primary);
+  --ui-button-inverse-hover: var(--ui-primary-hover);
+  --ui-button-inverse-text: var(--ui-on-primary);
+
+  --ui-checkbox-inverse-border: #c5b8a8;
+  --ui-checkbox-inverse-checked: var(--ui-primary);
+  --ui-checkbox-inverse-checkmark: var(--ui-on-primary);
+  --ui-checkbox-inverse-label: #c5b8a8;
+
+  /* Newsletter */
+  --ui-newsletter-background: #2e241b;
+  --ui-newsletter-border: #59432d;
+  --ui-newsletter-title: var(--ui-foreground);
+  --ui-newsletter-eyebrow: var(--ui-primary);
+  --ui-newsletter-description: #c5b8a8;
+  --ui-newsletter-feedback: #86efac;
 }
 
 /* TAILWIND DESIGN TOKENS */
 @theme inline {
-    /* Brand */
-    --color-primary: var(--ui-primary);
-    --color-primary-hover: var(--ui-primary-hover);
-    --color-secondary: var(--ui-secondary);
-    --color-accent: var(--ui-accent);
-    --color-on-primary: var(--ui-on-primary);
+  /* Brand */
+  --color-primary: var(--ui-primary);
+  --color-primary-hover: var(--ui-primary-hover);
+  --color-secondary: var(--ui-secondary);
+  --color-accent: var(--ui-accent);
+  --color-on-primary: var(--ui-on-primary);
 
-    /* Surfaces */
-    --color-background: var(--ui-background);
-    --color-surface: var(--ui-surface);
-    --color-surface-hover: var(--ui-surface-hover);
-    --color-border: var(--ui-border);
+  /* Surfaces */
+  --color-background: var(--ui-background);
+  --color-surface: var(--ui-surface);
+  --color-surface-hover: var(--ui-surface-hover);
+  --color-border: var(--ui-border);
 
-    /* Text */
-    --color-foreground: var(--ui-foreground);
-    --color-muted: var(--ui-muted);
+  /* Text */
+  --color-foreground: var(--ui-foreground);
+  --color-muted: var(--ui-muted);
 
-    /* Status */
-    --color-success: var(--ui-success);
-    --color-warning: var(--ui-warning);
-    --color-error: var(--ui-error);
-    --color-info: var(--ui-info);
+  /* Status */
+  --color-success: var(--ui-success);
+  --color-warning: var(--ui-warning);
+  --color-error: var(--ui-error);
+  --color-info: var(--ui-info);
 
-    /* Typography */
-    --font-heading: Georgia, serif;
-    --font-body: Arial, sans-serif;
+  /* Typography */
+  --font-heading: Georgia, serif;
+  --font-body: Arial, sans-serif;
 
-    /* Border radius */
-    --radius-button: 0.5rem;
-    --radius-input: 0.5rem;
-    --radius-card: 0.75rem;
+  /* Border radius */
+  --radius-button: 0.5rem;
+  --radius-input: 0.5rem;
+  --radius-card: 0.75rem;
 
-    /* Shadows */
-    --shadow-card: var(--ui-shadow-card);
+  /* Shadows */
+  --shadow-card: var(--ui-shadow-card);
 }
