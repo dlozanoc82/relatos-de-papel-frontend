@@ -84,16 +84,19 @@ export const BOOK_SHOWCASE_TABS = [
   {
     id: "new-arrivals",
     label: "Novedades",
+    property: "isNewArrival",
   },
   {
     id: "best-sellers",
     label: "Más vendidos",
+    property: "isBestSeller",
   },
   {
     id: "recommended",
     label: "Recomendados",
+    property: "isRecommended",
   },
-];
+] as const;
 
 export const COLLECTIONS = [
   {

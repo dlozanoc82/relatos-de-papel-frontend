@@ -7,10 +7,12 @@ import { BookDetailPage } from "../pages/BookDetailPage.tsx";
 import { CheckoutPage } from "../pages/CheckoutPage.tsx";
 import { ProfilePage } from "../pages/ProfilePage.tsx";
 import { NotFoundPage } from "../pages/NotFoundPage.tsx";
+import { ScrollToTop } from "../components/common/ScrollToTop.tsx";
 
 export default function AppRouter() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route element={<MainLayout />}>
           <Route index element={<LandingPage />} />
