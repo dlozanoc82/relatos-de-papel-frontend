@@ -1,27 +1,26 @@
 import { useState } from "react";
 import type { ComponentProps } from "react";
 import { useSearchParams } from "react-router";
-import { X } from "lucide-react";
 import { Container } from "../components/ui/Container";
+import { Breadcrumb } from "../components/ui/BreadCrumb";
 import { BookGrid } from "../components/books/BookGrid";
 import { CatalogToolbar } from "../components/catalog/CatalogToolbar";
-import { CatalogEmptyState } from "../components/catalog/CatalogEmptyState";
 import { BOOKS_MOCK } from "../mocks/books.mock";
 import { filterBooksByTitle } from "../utils/bookSearch";
 import { sortBooks } from "../utils/bookSort";
 import type { CatalogSortOption } from "../constants/catalog";
-import { Breadcrumb } from "../components/ui/BreadCrumb";
+import { CatalogResults } from "../components/catalog/CatalogResults";
+import { CatalogSearchHeading } from "../components/catalog/CatalogSearchHeading";
 
 type CatalogBooks = ComponentProps<typeof BookGrid>["books"];
 
-export default function CatalogPage() {
+export const CatalogPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [sortOption, setSortOption] = useState<CatalogSortOption>("default");
 
   const query = (searchParams.get("q") ?? "").trim();
 
   const filteredBooks = filterBooksByTitle(BOOKS_MOCK, query);
-
   const books = sortBooks(filteredBooks, sortOption) as CatalogBooks;
 
   const breadcrumbItems = [
@@ -30,9 +29,9 @@ export default function CatalogPage() {
     ...(query ? [{ label: "Resultados de búsqueda" }] : []),
   ];
 
-  function handleClearSearch() {
+  const handleClearSearch = () => {
     setSearchParams({});
-  }
+  };
 
   return (
     <section className="catalog-page">
@@ -40,24 +39,10 @@ export default function CatalogPage() {
         <div className="catalog-content">
           <Breadcrumb items={breadcrumbItems} />
 
-          {query ? (
-            <div className="catalog-search-heading">
-              <h1 className="catalog-search-title">
-                Resultados para "{query}"
-              </h1>
-
-              <button
-                type="button"
-                className="catalog-clear-search"
-                onClick={handleClearSearch}
-              >
-                Limpiar búsqueda
-                <X size={16} aria-hidden="true" />
-              </button>
-            </div>
-          ) : (
-            <h1 className="sr-only">Catálogo de libros</h1>
-          )}
+          <CatalogSearchHeading
+            query={query}
+            onClearSearch={handleClearSearch}
+          />
 
           <CatalogToolbar
             totalResults={books.length}
@@ -65,13 +50,13 @@ export default function CatalogPage() {
             onSortChange={setSortOption}
           />
 
-          {books.length > 0 ? (
-            <BookGrid books={books} />
-          ) : (
-            <CatalogEmptyState onClearSearch={handleClearSearch} />
-          )}
+          <CatalogResults
+            key={JSON.stringify([query, sortOption])}
+            books={books}
+            onClearSearch={handleClearSearch}
+          />
         </div>
       </Container>
     </section>
   );
-}
+};

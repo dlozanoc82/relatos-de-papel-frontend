@@ -48,4 +48,12 @@
   .catalog-empty > .ui-button {
     @apply mt-2;
   }
+
+  /* Carga progresiva del catálogo */
+  .catalog-load-more {
+    @apply flex w-full justify-center pt-4;
+  }
+  .catalog-load-more .ui-button {
+    @apply min-w-44;
+  }
 }
