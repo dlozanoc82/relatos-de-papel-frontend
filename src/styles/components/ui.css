@@ -49,9 +49,7 @@
     text-muted md:text-base;
   }
 
-  /* ==============================
-   BUTTON
-   ============================== */
+  /* BUTTON */
 
   .ui-button {
     @apply inline-flex shrink-0 items-center justify-center
@@ -91,9 +89,7 @@
     @apply size-5 shrink-0;
   }
 
-  /* ==============================
-   BUTTON SIZES
-   ============================== */
+  /* BUTTON SIZES */
 
   .ui-button[data-size="sm"] {
     min-height: var(--ui-control-height-sm);
@@ -116,9 +112,7 @@
     @apply w-full;
   }
 
-  /* ==============================
-   BUTTON VARIANTS
-   ============================== */
+  /* BUTTON VARIANTS */
 
   .ui-button[data-variant="secondary"] {
     --button-background: var(--ui-button-secondary);
@@ -151,9 +145,7 @@
     --button-text: var(--ui-button-inverse-text);
   }
 
-  /* ==============================
-   BUTTON STATES
-   ============================== */
+  /* BUTTON STATES */
 
   .ui-button:hover:not(:disabled) {
     background-color: var(--button-hover);
