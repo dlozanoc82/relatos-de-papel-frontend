@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "../../ui/Container";
 import { SectionHeading } from "../../ui/SectionHeading";
 import { BookGrid } from "../../books/BookGrid";
-import { BookShowCaseTabs } from "./BookShowcaseTabs";
+import { BookShowCaseTabs } from "./BookShowCaseTabs";
 import { BOOK_SHOWCASE_TABS } from "../../../constants/landing";
 import { BOOKS_MOCK } from "../../../mocks/books.mock";
 

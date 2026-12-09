@@ -7,6 +7,8 @@ import classicBooksMobile from "../assets/images/banners/mobile/classic-books.we
 import digitalLibraryMobile from "../assets/images/banners/mobile/digital-library.webp";
 import giftBooksMobile from "../assets/images/banners/mobile/gift-books.webp";
 import { BookOpen, LibraryBig, ShieldCheck, Smartphone } from "lucide-react";
+import classicCollection from "../assets/images/collections/classic-collection.webp";
+import digitalCollection from "../assets/images/collections/digital-collection.webp";
 
 export const HERO_SLIDES = [
   {
@@ -92,3 +94,24 @@ export const BOOK_SHOWCASE_TABS = [
     label: "Recomendados",
   },
 ];
+
+export const COLLECTIONS = [
+  {
+    id: "classic-collection",
+    eyebrow: "Literatura universal",
+    title: "Clásicos imprescindibles",
+    description: "Grandes historias que trascienden generaciones.",
+    buttonText: "Explorar colección",
+    image: classicCollection,
+    path: "/books",
+  },
+  {
+    id: "digital-collection",
+    eyebrow: "Lectura sin límites",
+    title: "Tu biblioteca digital",
+    description: "Todas tus historias favoritas, siempre contigo.",
+    buttonText: "Descubrir eBooks",
+    image: digitalCollection,
+    path: "/books",
+  },
+] as const;
