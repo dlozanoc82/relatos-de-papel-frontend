@@ -1,8 +1,25 @@
+/* Framework */
 @import "tailwindcss";
+
+/* External Libraries */
+@import "swiper/css";
+@import "swiper/css/navigation";
+@import "swiper/css/pagination";
+
+/* Design System */
 @import "./ui-theme.css";
+
+/* Global Styles */
 @import "./globals.css";
 
-@custom-variant dark (&:where(
-    [data-theme="dark"],
-    [data-theme="dark"] *
-));
+/* Layouts */
+@import "./layouts/main-layout.css";
+
+/* Components */
+@import "./components/ui.css";
+@import "./components/navbar.css";
+@import "./components/footer.css";
+@import "./components/hero-carousel.css";
+
+/* Dark Mode */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

@@ -1,0 +1,245 @@
+@layer components {
+  /* Hero Carousel */
+  .hero-section {
+    @apply relative w-full;
+  }
+
+  .hero-carousel {
+    @apply w-full overflow-hidden;
+
+    --swiper-navigation-color: #ffffff;
+    --swiper-navigation-size: 26px;
+    --swiper-pagination-color: #ffffff;
+    --swiper-pagination-bullet-inactive-color: #ffffff;
+    --swiper-pagination-bullet-inactive-opacity: 0.5;
+  }
+
+  /* Hero Banner */
+  .hero-banner {
+    @apply relative isolate flex w-full
+    items-start overflow-hidden;
+
+    aspect-ratio: 5 / 6;
+  }
+
+  /* Hero Image */
+
+  .hero-picture {
+    @apply absolute inset-0 -z-10;
+  }
+
+  .hero-picture img {
+    @apply block h-full w-full object-cover;
+  }
+
+  /* Hero Content */
+
+  .hero-content {
+    @apply relative z-10 flex w-full flex-col
+    items-center gap-2 px-5 pt-6 text-center
+    sm:gap-3 sm:pt-10;
+
+    color: var(--hero-foreground);
+  }
+
+  .hero-eyebrow {
+    @apply text-xs font-semibold uppercase
+    tracking-widest;
+  }
+
+  .hero-title {
+    @apply font-heading text-2xl font-bold
+    leading-tight sm:text-3xl;
+  }
+
+  .hero-description {
+    @apply max-w-md text-sm leading-relaxed;
+  }
+
+  /* Hero Button */
+
+  .hero-button {
+    @apply mt-1 inline-flex min-h-11 items-center
+    justify-center gap-2 rounded-button
+    px-5 py-3 text-sm font-semibold
+    transition-colors duration-200;
+
+    background: var(--hero-button);
+    color: var(--hero-button-text);
+  }
+
+  .hero-button:hover {
+    background: var(--hero-button-hover);
+  }
+
+  /* Hero Campaign Colors */
+
+  .hero-banner[data-campaign="new-arrivals"] {
+    --hero-foreground: #422006;
+    --hero-button: #78350f;
+    --hero-button-hover: #92400e;
+    --hero-button-text: #ffffff;
+  }
+
+  .hero-banner[data-campaign="classic-books"] {
+    --hero-foreground: #f5ebdd;
+    --hero-button: #e9d8b4;
+    --hero-button-hover: #d6c095;
+    --hero-button-text: #193d35;
+  }
+
+  .hero-banner[data-campaign="digital-library"] {
+    --hero-foreground: #ffffff;
+    --hero-button: #433878;
+    --hero-button-hover: #302653;
+    --hero-button-text: #ffffff;
+  }
+
+  .hero-banner[data-campaign="gift-books"] {
+    --hero-foreground: #ffffff;
+    --hero-button: #702b38;
+    --hero-button-hover: #581f2b;
+    --hero-button-text: #ffffff;
+  }
+
+  /* Hero Digital Campaign Contrast */
+
+  .hero-banner[data-campaign="digital-library"]::before {
+    @apply pointer-events-none absolute inset-0 z-0;
+    content: "";
+    background: linear-gradient(
+      to bottom,
+      rgb(30 18 55 / 0.82) 0%,
+      rgb(30 18 55 / 0.55) 35%,
+      transparent 65%
+    );
+  }
+
+  /* Hero Navigation */
+
+  .hero-carousel .swiper-button-prev,
+  .hero-carousel .swiper-button-next {
+    @apply hidden transition-opacity duration-200
+    md:flex;
+
+    opacity: 0.75;
+    filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.65));
+  }
+
+  .hero-carousel .swiper-button-prev:hover,
+  .hero-carousel .swiper-button-next:hover {
+    opacity: 1;
+  }
+
+  .hero-carousel .swiper-button-prev {
+    @apply left-4 lg:left-6;
+  }
+
+  .hero-carousel .swiper-button-next {
+    @apply right-4 lg:right-6;
+  }
+
+  /* Hero Pagination */
+  .hero-carousel .swiper-pagination {
+    @apply flex items-center justify-center gap-1;
+
+    bottom: 16px;
+  }
+
+  .hero-carousel .swiper-pagination-bullet {
+    @apply size-2 rounded-full
+    transition-all duration-300;
+
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  }
+
+  .hero-carousel .swiper-pagination-bullet-active {
+    @apply w-6;
+  }
+
+  /* Hero Autoplay */
+  .hero-autoplay-button {
+    @apply absolute bottom-3 right-4 z-20
+    inline-flex size-9 items-center justify-center
+    rounded-full text-white
+    transition-colors duration-200;
+
+    background: rgb(0 0 0 / 0.25);
+  }
+
+  .hero-autoplay-button:hover {
+    background: rgb(0 0 0 / 0.45);
+  }
+
+  /* Hero Desktop */
+  @media (min-width: 768px) {
+    .hero-banner {
+      @apply items-center;
+
+      aspect-ratio: 3 / 1;
+    }
+
+    .hero-content {
+      @apply items-start gap-3 p-0 text-left;
+      width: 80%;
+      max-width: 680px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.75rem, 2.8vw, 3.75rem);
+    }
+
+    .hero-description {
+      font-size: clamp(0.875rem, 1.1vw, 1.125rem);
+    }
+
+    .hero-banner[data-campaign="digital-library"]::before {
+      background: linear-gradient(
+        to right,
+        rgb(30 18 55 / 0.82) 0%,
+        rgb(30 18 55 / 0.6) 30%,
+        transparent 60%
+      );
+    }
+  }
+
+  /* Hero Small Mobile */
+  @media (max-width: 374px) {
+    .hero-content {
+      @apply gap-2 px-4 pt-4;
+    }
+
+    .hero-title {
+      @apply text-xl;
+    }
+
+    .hero-description {
+      @apply text-xs;
+    }
+
+    .hero-button {
+      @apply px-4 py-2 text-xs;
+    }
+  }
+
+  /* Hero Mobile Alignment */
+
+  @media (max-width: 767px) {
+    .hero-banner {
+      @apply items-center;
+    }
+
+    .hero-content {
+      @apply items-center justify-center
+        text-center pt-0;
+    }
+  }
+
+  /* Hero Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-button,
+    .hero-carousel .swiper-pagination-bullet {
+      transition: none;
+    }
+  }
+}

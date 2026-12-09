@@ -1,0 +1,52 @@
+import newArrivalsDesktop from "../assets/images/banners/desktop/new-arrivals.webp";
+import classicBooksDesktop from "../assets/images/banners/desktop/classic-books.webp";
+import digitalLibraryDesktop from "../assets/images/banners/desktop/digital-library.webp";
+import giftBooksDesktop from "../assets/images/banners/desktop/gift-books.webp";
+
+import newArrivalsMobile from "../assets/images/banners/mobile/new-arrivals.webp";
+import classicBooksMobile from "../assets/images/banners/mobile/classic-books.webp";
+import digitalLibraryMobile from "../assets/images/banners/mobile/digital-library.webp";
+import giftBooksMobile from "../assets/images/banners/mobile/gift-books.webp";
+
+export const HERO_SLIDES = [
+  {
+    id: "new-arrivals",
+    eyebrow: "Novedades literarias",
+    title: "Tu próxima gran historia está aquí.",
+    description: "Descubre nuevas lecturas y autores que te sorprenderán.",
+    buttonText: "Descubrir novedades",
+    desktopImage: newArrivalsDesktop,
+    mobileImage: newArrivalsMobile,
+    path: "/books",
+  },
+  {
+    id: "classic-books",
+    eyebrow: "Lecturas imprescindibles",
+    title: "Historias que nunca pasan de moda.",
+    description: "Redescubre los grandes clásicos de la literatura.",
+    buttonText: "Explorar colección",
+    desktopImage: classicBooksDesktop,
+    mobileImage: classicBooksMobile,
+    path: "/books",
+  },
+  {
+    id: "digital-library",
+    eyebrow: "Tu biblioteca digital",
+    title: "Lleva tus historias a todas partes.",
+    description: "Descubre una nueva forma de disfrutar la lectura.",
+    buttonText: "Descubrir eBooks",
+    desktopImage: digitalLibraryDesktop,
+    mobileImage: digitalLibraryMobile,
+    path: "/books",
+  },
+  {
+    id: "gift-books",
+    eyebrow: "Regala historias",
+    title: "El mejor regalo comienza con un libro.",
+    description: "Encuentra historias para las personas que más quieres.",
+    buttonText: "Explorar catálogo",
+    desktopImage: giftBooksDesktop,
+    mobileImage: giftBooksMobile,
+    path: "/books",
+  },
+];

@@ -1,0 +1,32 @@
+@layer components {
+  /* UI Components */
+
+  .ui-container {
+    @apply mx-auto w-full max-w-7xl
+    px-4 md:px-10 lg:px-12 xl:px-8;
+  }
+  /* Icon Button */
+
+  .ui-icon-button {
+    @apply inline-flex size-10 shrink-0 items-center
+        justify-center rounded-button text-foreground
+        transition-colors hover:bg-surface-hover
+        disabled:opacity-50;
+  }
+
+  /* Logo */
+
+  .logo {
+    @apply inline-flex shrink-0 items-center gap-2 text-primary;
+  }
+
+  .logo-title {
+    @apply block font-heading text-base font-bold
+        leading-tight sm:text-xl;
+  }
+
+  .logo-subtitle {
+    @apply hidden text-[10px] font-medium tracking-widest
+        text-muted uppercase sm:block;
+  }
+}
