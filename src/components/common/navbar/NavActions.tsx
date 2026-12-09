@@ -1,21 +1,27 @@
-import { ShoppingBag, UserRound } from 'lucide-react';
-import { Link } from 'react-router';
-import { IconButton } from '../../ui/IconButton';
-import { ThemeToggle } from '../../ui/ThemeToggle';
+import { ShoppingBag, UserRound } from "lucide-react";
+import { Link } from "react-router";
+import { ThemeToggle } from "../../ui/ThemeToggle";
+import { IconButton } from "../../ui/IconButton";
 
 export function NavActions() {
-    return (
-        <div className="navbar-actions">
-            <ThemeToggle />
+  return (
+    <div className="navbar-actions">
+      <ThemeToggle />
 
-            <IconButton aria-label="Abrir carrito">
-                <ShoppingBag size={20} />
-            </IconButton>
+      <Link
+        to="/login"
+        className="ui-icon-button navbar-account"
+        aria-label="Mi cuenta"
+      >
+        <UserRound size={24} aria-hidden="true" />
+      </Link>
 
-            <Link to="/login" className="navbar-login" aria-label="Iniciar sesión">
-                <UserRound size={20} />
-                <span>Iniciar sesión</span>
-            </Link>
-        </div>
-    );
+      <IconButton aria-label="Abrir carrito">
+        <span className="navbar-cart-icon">
+          <ShoppingBag size={24} aria-hidden="true" />
+          <span className="navbar-cart-count">0</span>
+        </span>
+      </IconButton>
+    </div>
+  );
 }

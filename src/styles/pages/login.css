@@ -1,0 +1,41 @@
+@layer components {
+  /* Page layout */
+  .login-page {
+    @apply flex min-h-[75vh] items-center py-10 md:py-16 lg:py-20;
+  }
+
+  .login-wrapper {
+    @apply flex w-full items-center justify-center;
+  }
+
+  /* Login card */
+  .login-card {
+    @apply flex w-full max-w-md flex-col gap-8 rounded-card border border-border bg-surface p-6 shadow-card sm:p-8 md:p-10;
+  }
+
+  /* Login heading */
+  .login-heading {
+    @apply flex flex-col items-center gap-3 text-center;
+  }
+
+  .login-icon {
+    @apply flex size-16 items-center justify-center rounded-full bg-primary/10 text-primary;
+  }
+
+  .login-title {
+    @apply font-heading text-3xl font-bold leading-tight text-foreground md:text-4xl;
+  }
+
+  .login-description {
+    @apply text-sm leading-relaxed text-muted md:text-base;
+  }
+
+  /* Login footer */
+  .login-footer {
+    @apply flex justify-center border-t border-border pt-6;
+  }
+
+  .login-back-link {
+    @apply inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary-hover;
+  }
+}

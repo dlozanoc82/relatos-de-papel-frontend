@@ -27,6 +27,12 @@
 @import "./components/book-showcase.css";
 @import "./components/collections-section.css";
 @import "./components/newsletter-section.css";
+@import "./components/login-form.css";
+@import "./components/search.css";
+
+/* Pages */
+@import "./pages/login.css";
+@import "./pages/catalog.css";
 
 /* Dark Mode */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

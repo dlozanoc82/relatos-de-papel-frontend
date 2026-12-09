@@ -1,177 +1,136 @@
 @layer components {
-  /* Navbar Actions */
-
-  .navbar-actions {
-    @apply flex shrink-0 items-center gap-1 md:gap-2;
+  /* Navbar layout */
+  .navbar {
+    @apply relative z-40 w-full bg-surface;
   }
-
-  .navbar-login {
-    @apply hidden h-10 items-center justify-center
-        gap-2 rounded-button bg-primary px-3
-        text-sm font-medium text-on-primary
-        transition-colors hover:bg-primary-hover
-        md:inline-flex;
+  .navbar-content {
+    @apply grid items-center gap-x-6 gap-y-3 py-3 lg:min-h-[88px] lg:py-4;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand actions" "search search";
   }
-
-  /* Navbar Links */
-
+  .navbar-brand {
+    @apply flex min-w-0 items-center gap-2;
+    grid-area: brand;
+  }
+  .navbar-search {
+    @apply mx-auto w-full min-w-0 max-w-[600px];
+    grid-area: search;
+  }
+  .navbar-menu-toggle {
+    @apply flex shrink-0 md:hidden;
+  }
+  /* Navbar navigation */
+  .navbar-navigation {
+    @apply hidden md:block;
+  }
   .navbar-links {
-    @apply hidden items-center gap-8 md:flex;
+    @apply flex min-h-12 items-center justify-center gap-5 lg:gap-10 xl:gap-12;
   }
-
   .navbar-link {
-    @apply text-sm font-medium text-muted
-        transition-colors hover:text-primary;
+    @apply inline-flex min-h-12 items-center whitespace-nowrap px-2 text-sm font-medium text-foreground transition-colors hover:text-primary;
   }
-
   .navbar-link.active {
     @apply font-semibold text-primary;
   }
-
-  /* Navbar */
-
-  .navbar {
-    @apply sticky top-0 z-50 border-b border-border bg-surface;
+  /* Navbar actions */
+  .navbar-actions {
+    @apply flex shrink-0 items-center justify-end gap-1 sm:gap-3 lg:gap-4;
+    grid-area: actions;
   }
-
-  .navbar-content {
-    @apply flex h-16 items-center justify-between gap-2 md:gap-4;
+  .navbar-actions .ui-icon-button {
+    @apply size-10 transition-colors hover:bg-surface-hover hover:text-primary;
   }
-
-  .navbar-brand {
-    @apply flex min-w-0 items-center gap-2;
+  .navbar-actions .navbar-account {
+    @apply hidden md:inline-flex;
   }
-
-  .navbar-menu-toggle {
-    @apply md:hidden;
+  /* Cart indicator */
+  .navbar-cart-icon {
+    @apply relative inline-flex items-center justify-center;
   }
-
-  /* Mobile Menu */
-
+  .navbar-cart-count {
+    @apply absolute -right-2.5 -top-2 flex size-[18px] items-center justify-center rounded-full bg-primary text-[10px] font-semibold text-on-primary;
+  }
+  /* Mobile menu */
   .mobile-menu {
-    @apply fixed inset-0 m-0 h-dvh w-full
-        max-h-none max-w-none overflow-hidden
-        border-0 bg-transparent p-0 text-foreground;
-
+    @apply fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0;
     opacity: 0;
-
     transition:
       opacity 300ms ease,
       display 300ms allow-discrete,
       overlay 300ms allow-discrete;
   }
-
   .mobile-menu[open] {
     opacity: 1;
   }
-
-  /* Mobile Menu Backdrop */
-
   .mobile-menu::backdrop {
-    background: rgb(0 0 0 / 0);
-
+    background-color: rgb(0 0 0 / 0);
     transition:
-      background 300ms ease,
+      background-color 300ms ease,
       display 300ms allow-discrete,
       overlay 300ms allow-discrete;
   }
-
   .mobile-menu[open]::backdrop {
-    background: rgb(0 0 0 / 0.55);
+    background-color: rgb(0 0 0 / 0.5);
   }
-
-  /* Mobile Menu Panel */
-
+  /* Mobile menu panel */
   .mobile-menu-panel {
-    @apply flex h-full w-[85%] max-w-80
-        flex-col bg-surface shadow-xl;
-
+    @apply flex h-full w-[85%] max-w-sm flex-col overflow-y-auto bg-surface shadow-xl;
     transform: translateX(-100%);
-    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 300ms ease;
   }
-
   .mobile-menu[open] .mobile-menu-panel {
     transform: translateX(0);
   }
-
-  /* Mobile Menu Header */
-
+  /* Mobile menu header */
   .mobile-menu-header {
-    @apply flex shrink-0 items-center justify-between
-        gap-2 border-b border-border p-4;
+    @apply flex items-center justify-between gap-3 border-b border-border px-5 py-5;
   }
-
-  .mobile-menu-header .logo-subtitle {
-    @apply block;
-  }
-
-  /* Mobile Menu Navigation */
-
+  /* Mobile menu navigation */
   .mobile-menu-nav {
-    @apply flex min-h-0 flex-1 flex-col
-        gap-2 overflow-y-auto p-4;
+    @apply flex flex-1 flex-col gap-2 px-4 py-6;
   }
-
-  .mobile-menu-label {
-    @apply mb-2 px-3 text-xs font-semibold
-        tracking-widest text-muted uppercase;
-  }
-
   .mobile-menu-link {
-    @apply flex items-center gap-3 rounded-button
-        px-3 py-3 text-sm font-medium text-foreground
-        transition-colors hover:bg-surface-hover
-        hover:text-primary;
+    @apply flex min-h-12 items-center gap-3 rounded-button px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover hover:text-primary;
   }
-
   .mobile-menu-link.active {
-    @apply bg-surface-hover font-semibold text-primary;
+    @apply bg-primary/10 font-semibold text-primary;
   }
-
-  /* Mobile Menu Footer */
-
+  /* Mobile menu footer */
   .mobile-menu-footer {
-    @apply shrink-0 border-t border-border p-4;
-
-    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    @apply border-t border-border p-5;
   }
-
   .mobile-menu-login {
-    @apply flex w-full items-center justify-center
-        gap-2 rounded-button bg-primary px-4 py-3
-        text-sm font-semibold text-on-primary
-        transition-colors hover:bg-primary-hover;
+    @apply flex min-h-12 w-full items-center justify-center gap-2 rounded-button bg-primary px-4 py-3 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover;
   }
-
-  /* Mobile Menu Animation */
-
+  /* Mobile menu scroll lock */
+  body:has(.mobile-menu[open]) {
+    overflow: hidden;
+  }
+  /* Mobile menu entry animation */
   @starting-style {
     .mobile-menu[open] {
       opacity: 0;
     }
-
     .mobile-menu[open]::backdrop {
-      background: rgb(0 0 0 / 0);
+      background-color: rgb(0 0 0 / 0);
     }
-
     .mobile-menu[open] .mobile-menu-panel {
       transform: translateX(-100%);
     }
   }
-}
-
-/* Scroll Lock */
-
-body:has(.mobile-menu[open]) {
-  overflow: hidden;
-}
-
-/* Reduced Motion */
-
-@media (prefers-reduced-motion: reduce) {
-  .mobile-menu,
-  .mobile-menu::backdrop,
-  .mobile-menu-panel {
-    transition: none;
+  /* Desktop layout */
+  @media (min-width: 1024px) {
+    .navbar-content {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: "brand search actions";
+    }
+  }
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu,
+    .mobile-menu::backdrop,
+    .mobile-menu-panel {
+      transition: none;
+    }
   }
 }

@@ -1,0 +1,97 @@
+@layer components {
+  /* Search wrapper */
+  .search-wrapper {
+    @apply relative w-full min-w-0;
+  }
+  /* Search bar */
+  .search-bar {
+    @apply relative flex w-full min-w-0 items-center gap-1 rounded-full border border-border bg-background p-1 transition-colors;
+  }
+  .search-bar:focus-within {
+    @apply border-primary;
+  }
+  .search-bar > .ui-input-field {
+    @apply min-w-0 flex-1;
+  }
+  .search-bar .ui-input-control {
+    @apply min-h-10 rounded-full border-0 bg-transparent px-3;
+  }
+  .search-bar .ui-input-control:focus-within {
+    box-shadow: none;
+  }
+  .search-bar .ui-input {
+    @apply text-sm;
+  }
+  /* Search button */
+  .search-submit {
+    @apply min-h-10 shrink-0 rounded-full px-5 sm:px-7;
+  }
+  /* Clear search */
+  .search-clear {
+    @apply inline-flex size-7 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-hover hover:text-primary;
+  }
+  /* Search suggestions */
+  .search-suggestions {
+    @apply absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-card border border-border bg-surface shadow-xl;
+    animation: search-enter 150ms ease-out;
+  }
+  .search-suggestions-header {
+    @apply flex items-center justify-between border-b border-border px-4 py-3 text-xs font-medium text-muted;
+  }
+  .search-suggestions-list {
+    @apply max-h-[50dvh] divide-y divide-border overflow-y-auto;
+  }
+  /* Suggestion item */
+  .search-suggestion-item {
+    @apply flex min-w-0 items-center gap-3 px-3 py-3 transition-colors hover:bg-surface-hover sm:px-4;
+  }
+  .search-suggestion-cover {
+    @apply h-16 w-12 shrink-0 rounded-sm bg-background object-contain;
+  }
+  .search-suggestion-content {
+    @apply flex min-w-0 flex-1 flex-col gap-1;
+  }
+  .search-suggestion-title {
+    @apply line-clamp-2 font-body text-sm font-semibold text-foreground;
+  }
+  .search-suggestion-author {
+    @apply truncate text-xs text-muted;
+  }
+  .search-suggestion-price {
+    @apply text-sm font-semibold text-primary;
+  }
+  .search-suggestion-arrow {
+    @apply shrink-0 text-muted;
+  }
+  /* View all results */
+  .search-view-all {
+    @apply flex w-full items-center justify-between gap-3 border-t border-border px-4 py-4 text-left text-sm font-medium text-primary transition-colors hover:bg-surface-hover;
+  }
+  .search-view-all > span {
+    @apply min-w-0 break-words;
+  }
+  .search-view-all > svg {
+    @apply shrink-0;
+  }
+  /* Empty state */
+  .search-empty {
+    @apply flex flex-col items-center justify-center gap-3 px-4 py-8 text-center text-sm text-muted;
+  }
+  /* Search animation */
+  @keyframes search-enter {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .search-suggestions {
+      animation: none;
+    }
+  }
+}

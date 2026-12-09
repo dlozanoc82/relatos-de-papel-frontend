@@ -189,4 +189,24 @@
       animation: none;
     }
   }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    @apply w-full text-sm;
+  }
+  .breadcrumb-list {
+    @apply flex flex-wrap items-center gap-x-2 gap-y-1;
+  }
+  .breadcrumb-item {
+    @apply inline-flex min-w-0 items-center gap-2;
+  }
+  .breadcrumb-link {
+    @apply inline-flex items-center gap-1.5 text-muted transition-colors hover:text-primary;
+  }
+  .breadcrumb-separator {
+    @apply shrink-0 text-muted;
+  }
+  .breadcrumb-current {
+    @apply break-words font-medium text-foreground;
+  }
 }
