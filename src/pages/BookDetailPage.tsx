@@ -7,6 +7,7 @@ import { BookOverview } from "../components/books-detail/BookOverview";
 import { BookPurchase } from "../components/books-detail/BookPurchase";
 import { BookSpecifications } from "../components/books-detail/BookSpecifications";
 import { BookNotFound } from "../components/books-detail/BookNotFound";
+import { useCart } from "../hooks/useCart";
 
 interface BookCoverProps {
   cover: Book["cover"];
@@ -29,6 +30,7 @@ const BookCover = ({ cover, title }: BookCoverProps) => (
 // Página de detalle
 export const BookDetailPage = () => {
   const { id } = useParams<{ id: string }>();
+  const { addToCart } = useCart();
 
   const bookId = Number(id);
 
@@ -46,8 +48,7 @@ export const BookDetailPage = () => {
   ];
 
   const handleAddToCart = () => {
-    // Pendiente de integración con CartContext.
-    console.info("Libro seleccionado:", book.id);
+    addToCart(book.id);
   };
 
   return (

@@ -1,13 +1,16 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import App from './App.tsx'
-import "./styles/index.css"
-import { ThemeProvider } from './context/theme/ThemeProvider';
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App.tsx";
+import "./styles/index.css";
+import { ThemeProvider } from "./context/theme/ThemeProvider";
+import { CartProvider } from "./context/cart/CartProvider.tsx";
 
-createRoot(document.getElementById('root')!).render(
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
-      <ThemeProvider>
-          <App />
-      </ThemeProvider>
+    <ThemeProvider>
+      <CartProvider>
+        <App />
+      </CartProvider>
+    </ThemeProvider>
   </StrictMode>,
-)
+);
