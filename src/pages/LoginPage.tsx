@@ -1,15 +1,19 @@
-import { Link } from "react-router";
+import { Link, Navigate, useLocation } from "react-router";
 import { UserRound, ArrowLeft } from "lucide-react";
 import { Container } from "../components/ui/Container";
 import { LoginForm } from "../components/auth/LoginForm";
+import { useAuth } from "../hooks/useAuth";
 
 export const LoginPage = () => {
-  function handleLogin(email: string, password: string) {
-    // Authentication integration pending
-    void email;
-    void password;
-  }
+  const { isAuthenticated } = useAuth();
+  const location = useLocation();
 
+  if (isAuthenticated) {
+    const destination =
+      location.state?.from === "/checkout" ? "/checkout" : "/profile";
+
+    return <Navigate to={destination} replace />;
+  }
   return (
     <section className="login-page">
       <Container>
@@ -28,7 +32,7 @@ export const LoginPage = () => {
               </p>
             </header>
 
-            <LoginForm onSubmit={handleLogin} />
+            <LoginForm />
 
             <footer className="login-footer">
               <Link to="/" className="login-back-link">

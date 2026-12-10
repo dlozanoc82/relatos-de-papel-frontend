@@ -1,0 +1,164 @@
+@layer components {
+  /* Profile page */
+  .profile-page {
+    @apply py-6 md:py-10;
+  }
+  .profile-header {
+    @apply mt-6 mb-6 flex flex-col gap-2;
+  }
+  .profile-header h1 {
+    @apply text-3xl font-bold text-foreground md:text-4xl;
+  }
+  .profile-header p {
+    @apply text-sm text-muted md:text-base;
+  }
+  /* Profile tabs */
+  .profile-tabs {
+    @apply flex items-center gap-6 border-b border-border;
+  }
+  .profile-tab {
+    @apply flex items-center gap-2 border-b-2 border-transparent px-3 py-3 text-sm font-medium text-muted transition-colors hover:text-primary md:text-base;
+  }
+  .profile-tab[data-active="true"] {
+    @apply border-primary text-primary;
+  }
+  .profile-content {
+    @apply mt-6;
+  }
+  /* Profile information */
+  .profile-information {
+    @apply rounded-card border border-border bg-surface p-5 shadow-card md:p-8;
+  }
+  .profile-identity {
+    @apply flex items-center gap-4 pb-6;
+  }
+  .profile-avatar {
+    @apply flex size-16 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xl font-semibold text-primary md:size-20 md:text-2xl;
+  }
+  .profile-identity-content {
+    @apply flex min-w-0 flex-col gap-1;
+  }
+  .profile-identity-content h2 {
+    @apply text-lg font-semibold text-foreground md:text-xl;
+  }
+  .profile-identity-content p {
+    @apply text-sm text-muted;
+  }
+  .profile-information-section {
+    @apply border-t border-border py-6 last:pb-0;
+  }
+  .profile-information-section h3 {
+    @apply mb-5 text-lg font-semibold text-foreground;
+  }
+  .profile-fields {
+    @apply grid grid-cols-1 gap-5 sm:grid-cols-2 md:gap-6;
+  }
+  .profile-field {
+    @apply flex min-w-0 flex-col gap-1;
+  }
+  .profile-field dt {
+    @apply text-sm text-muted;
+  }
+  .profile-field dd {
+    @apply text-sm font-medium break-words text-foreground md:text-base;
+  }
+  /* Order history */
+  .order-history {
+    @apply rounded-card border border-border bg-surface p-5 shadow-card md:p-8;
+  }
+  .order-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+  .order-table thead {
+    @apply border-b border-border bg-surface-hover;
+  }
+  .order-table th {
+    @apply px-4 py-4 font-medium text-muted;
+  }
+  .order-table td {
+    @apply px-4 py-5;
+  }
+  .order-row {
+    @apply border-b border-border last:border-b-0;
+  }
+  .order-number {
+    @apply font-semibold text-foreground;
+  }
+  .order-date {
+    @apply text-muted;
+  }
+  .order-total {
+    @apply whitespace-nowrap font-semibold text-foreground;
+  }
+  .order-detail-link {
+    @apply inline-flex items-center gap-1 whitespace-nowrap font-medium text-primary transition-colors hover:text-primary-hover;
+  }
+  /* Order status */
+  .order-status {
+    @apply inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium;
+  }
+  .order-status[data-status="paid"] {
+    @apply bg-success/10 text-success;
+  }
+  .order-status[data-status="processing"] {
+    @apply bg-warning/10 text-warning;
+  }
+  .order-status[data-status="shipped"] {
+    @apply bg-info/10 text-info;
+  }
+  .order-status[data-status="delivered"] {
+    @apply bg-success/10 text-success;
+  }
+  .order-status[data-status="cancelled"] {
+    @apply bg-error/10 text-error;
+  }
+  /* Order empty state */
+  .order-empty-state {
+    @apply flex flex-col items-center gap-4 py-12 text-center;
+  }
+  .order-empty-icon {
+    @apply flex size-20 items-center justify-center rounded-full bg-surface-hover text-muted;
+  }
+  .order-empty-state h3 {
+    @apply text-xl font-semibold text-foreground;
+  }
+  .order-empty-state p {
+    @apply max-w-sm text-sm leading-relaxed text-muted;
+  }
+  .order-empty-state .ui-button {
+    @apply mt-2;
+  }
+  /* Order history responsive */
+  @media (max-width: 767px) {
+    .order-table thead {
+      @apply sr-only;
+    }
+    .order-table tbody {
+      @apply block;
+    }
+    .order-row {
+      @apply grid grid-cols-2 gap-x-3 gap-y-2 py-5 first:pt-0 last:pb-0;
+    }
+    .order-table td {
+      @apply p-0;
+    }
+    .order-number {
+      @apply col-start-1 row-start-1;
+    }
+    .order-date {
+      @apply col-start-1 row-start-2 text-xs;
+    }
+    .order-status-cell {
+      @apply col-start-1 row-start-3;
+    }
+    .order-total {
+      @apply col-start-2 row-start-1 text-right;
+    }
+    .order-action {
+      @apply col-start-2 row-start-3 self-center text-right;
+    }
+    .order-detail-link {
+      @apply text-xs;
+    }
+  }
+}

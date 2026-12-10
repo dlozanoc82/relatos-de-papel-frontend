@@ -1,17 +1,17 @@
 import { useEffect, useRef } from "react";
-import { X, UserRound } from "lucide-react";
-import { Link, NavLink } from "react-router";
-
+import { X } from "lucide-react";
+import { NavLink } from "react-router";
 import { Logo } from "../Logo";
 import { IconButton } from "../../ui/IconButton";
 import { NAVIGATION_LINKS } from "../../../constants/navigation";
+import { MobileAccount } from "./MobileAccount";
 
 interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
+export const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -86,12 +86,9 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         </nav>
 
         <footer className="mobile-menu-footer">
-          <Link to="/login" className="mobile-menu-login" onClick={onClose}>
-            <UserRound size={20} />
-            Iniciar sesión
-          </Link>
+          {isOpen && <MobileAccount onClose={onClose} />}
         </footer>
       </div>
     </dialog>
   );
-}
+};

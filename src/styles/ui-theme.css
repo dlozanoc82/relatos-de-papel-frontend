@@ -183,8 +183,8 @@
   --color-info: var(--ui-info);
 
   /* Typography */
-  --font-heading: Georgia, serif;
-  --font-body: Arial, sans-serif;
+  --font-heading: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
 
   /* Border radius */
   --radius-button: 0.5rem;

@@ -1,6 +1,6 @@
 @layer base {
   body {
-    @apply bg-background text-foreground font-body antialiased;
+    @apply bg-background font-body text-foreground antialiased;
   }
 
   h1,
@@ -9,7 +9,14 @@
   h4,
   h5,
   h6 {
-    @apply font-heading;
+    @apply font-heading font-semibold;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    @apply font-body;
   }
 
   button {

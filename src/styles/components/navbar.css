@@ -1,7 +1,7 @@
 @layer components {
   /* Navbar layout */
   .navbar {
-    @apply relative z-40 w-full bg-surface;
+    @apply sticky top-0 z-40 w-full border-b border-border bg-surface;
   }
   .navbar-content {
     @apply grid items-center gap-x-6 gap-y-3 py-3 lg:min-h-[88px] lg:py-4;
@@ -132,5 +132,69 @@
     .mobile-menu-panel {
       transition: none;
     }
+  }
+
+  /* Account dropdown */
+  .navbar-account {
+    anchor-name: --account-trigger;
+  }
+  .account-dropdown {
+    @apply fixed m-0 w-72 overflow-hidden rounded-card border border-border bg-surface text-foreground shadow-card;
+    position-anchor: --account-trigger;
+    position-area: bottom span-left;
+    margin-top: 0.75rem;
+  }
+  .account-dropdown-header {
+    @apply flex items-center gap-3 border-b border-border px-4 py-4;
+  }
+  .account-dropdown-avatar {
+    @apply flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary;
+  }
+  .account-dropdown-user {
+    @apply flex min-w-0 flex-1 flex-col gap-1;
+  }
+  .account-dropdown-name {
+    @apply truncate text-sm font-semibold;
+  }
+  .account-dropdown-email {
+    @apply truncate text-xs text-muted;
+  }
+  .account-dropdown-options {
+    @apply p-1;
+  }
+  .account-dropdown-option {
+    @apply flex w-full items-center gap-3 rounded-button px-3 py-3 text-left text-sm transition-colors hover:bg-surface-hover;
+  }
+  .account-dropdown-logout {
+    @apply text-error;
+  }
+  .account-avatar {
+    @apply flex size-11 min-w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary;
+  }
+
+  /* Mobile account */
+  .mobile-account {
+    @apply w-full;
+  }
+  .mobile-account-trigger {
+    @apply flex w-full items-center gap-3 rounded-button bg-surface-hover p-3 text-left text-foreground transition-colors;
+    anchor-name: --mobile-account-trigger;
+  }
+  .mobile-account-trigger .account-avatar {
+    @apply size-11 shrink-0 rounded-full bg-primary/10;
+  }
+  .mobile-account-chevron {
+    @apply shrink-0 text-muted transition-transform duration-200;
+  }
+  .mobile-account:has(.mobile-account-popover:popover-open)
+    .mobile-account-chevron {
+    @apply rotate-180;
+  }
+  .mobile-account-popover {
+    @apply fixed m-0 overflow-hidden rounded-card border border-border bg-surface text-foreground shadow-card;
+    position-anchor: --mobile-account-trigger;
+    position-area: top;
+    width: anchor-size(width);
+    margin-bottom: 0.5rem;
   }
 }

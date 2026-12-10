@@ -1,23 +1,19 @@
-import { ShoppingBag, UserRound } from "lucide-react";
-import { Link } from "react-router";
+import { ShoppingBag } from "lucide-react";
 import { ThemeToggle } from "../../ui/ThemeToggle";
 import { IconButton } from "../../ui/IconButton";
 import { useCart } from "../../../hooks/useCart";
+import { AccountDropdown } from "./AccountDropdown";
 
 export const NavActions = () => {
   const { totalItems, isOpen, openCart } = useCart();
+
+  const cartCount = totalItems > 99 ? "99+" : totalItems;
 
   return (
     <div className="navbar-actions">
       <ThemeToggle />
 
-      <Link
-        to="/login"
-        className="ui-icon-button navbar-account"
-        aria-label="Mi cuenta"
-      >
-        <UserRound size={24} aria-hidden="true" />
-      </Link>
+      <AccountDropdown />
 
       <IconButton
         aria-label={`Abrir carrito, ${totalItems} productos`}
@@ -27,10 +23,7 @@ export const NavActions = () => {
       >
         <span className="navbar-cart-icon">
           <ShoppingBag size={24} aria-hidden="true" />
-
-          <span className="navbar-cart-count">
-            {totalItems > 99 ? "99+" : totalItems}
-          </span>
+          <span className="navbar-cart-count">{cartCount}</span>
         </span>
       </IconButton>
     </div>
