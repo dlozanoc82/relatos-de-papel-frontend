@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import {
   A11y,
@@ -14,8 +14,6 @@ import { HeroBanner } from "./HeroBanner";
 export function HeroCarousel() {
   const swiperRef = useRef<SwiperInstance | null>(null);
 
-  const [isPlaying, setIsPlaying] = useState(true);
-
   return (
     <section
       className="hero-section"
@@ -29,8 +27,6 @@ export function HeroCarousel() {
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
         }}
-        onAutoplayStart={() => setIsPlaying(true)}
-        onAutoplayStop={() => setIsPlaying(false)}
         slidesPerView={1}
         spaceBetween={0}
         speed={600}
