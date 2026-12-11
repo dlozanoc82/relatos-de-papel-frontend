@@ -1,0 +1,127 @@
+@layer components {
+  /* Checkout Page */
+  .checkout-page {
+    @apply py-6 md:py-10;
+  }
+  .checkout-header {
+    @apply my-6 md:my-8;
+  }
+  .checkout-header h1 {
+    @apply text-3xl font-bold md:text-4xl;
+  }
+  .checkout-layout {
+    @apply grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)];
+  }
+  /* Checkout Products */
+  .checkout-products {
+    @apply min-w-0 rounded-card border border-border bg-surface p-5 shadow-card md:p-6;
+  }
+  .checkout-products-header {
+    @apply flex items-center justify-between gap-3 border-b border-border pb-5;
+  }
+  .checkout-products-header h2 {
+    @apply text-lg font-semibold md:text-xl;
+  }
+  .checkout-products-header > span {
+    @apply shrink-0 text-sm text-muted;
+  }
+  .checkout-products-list {
+    @apply flex flex-col;
+  }
+  .checkout-product {
+    @apply grid grid-cols-[48px_minmax(0,1fr)] items-start gap-x-4 gap-y-2 border-b border-border py-5 sm:grid-cols-[56px_minmax(0,1fr)_auto];
+  }
+  .checkout-product:last-child {
+    @apply border-b-0;
+  }
+  .checkout-product-cover {
+    @apply aspect-[2/3] w-full rounded-sm object-cover;
+  }
+  .checkout-product-info {
+    @apply flex min-w-0 flex-col items-start gap-1;
+  }
+  .checkout-product-info h3 {
+    @apply text-sm font-semibold md:text-base;
+  }
+  .checkout-product-info p {
+    @apply text-xs text-muted md:text-sm;
+  }
+  .checkout-product-format {
+    @apply rounded-sm bg-surface-hover px-2 py-1 text-xs text-muted;
+  }
+  .checkout-product-pricing {
+    @apply col-start-2 flex flex-wrap items-center justify-between gap-2 sm:col-start-3 sm:row-start-1 sm:flex-col sm:items-end;
+  }
+  .checkout-product-total {
+    @apply whitespace-nowrap font-semibold tabular-nums;
+  }
+  .checkout-product-quantity {
+    @apply whitespace-nowrap text-xs text-muted;
+  }
+  .checkout-products-footer {
+    @apply border-t border-border pt-5;
+  }
+  .checkout-back-link {
+    @apply inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary-hover;
+  }
+  /* Checkout Summary */
+  .checkout-summary {
+    @apply flex min-w-0 flex-col gap-5 rounded-card border border-border bg-surface p-5 shadow-card md:p-6;
+  }
+  .checkout-summary-header {
+    @apply flex items-center gap-3 border-b border-border pb-5;
+  }
+  .checkout-summary-header > svg {
+    @apply shrink-0 text-primary;
+  }
+  .checkout-summary-header h2 {
+    @apply text-lg font-semibold md:text-xl;
+  }
+  .checkout-summary-values {
+    @apply flex flex-col gap-4;
+  }
+  .checkout-summary-row {
+    @apply flex items-center justify-between gap-3 text-sm;
+  }
+  .checkout-summary-row dt {
+    @apply text-muted;
+  }
+  .checkout-summary-row dd {
+    @apply whitespace-nowrap font-medium tabular-nums;
+  }
+  .checkout-summary-total {
+    @apply flex flex-wrap items-center justify-between gap-2 border-t border-border pt-5;
+  }
+  .checkout-summary-total dt {
+    @apply text-sm font-semibold;
+  }
+  .checkout-summary-total dd {
+    @apply flex items-baseline gap-1 whitespace-nowrap;
+  }
+  .checkout-summary-total dd > span {
+    @apply text-xl font-bold text-primary tabular-nums xl:text-2xl;
+  }
+  .checkout-summary-total small {
+    @apply text-xs font-medium text-muted;
+  }
+  /* Payment Note */
+  .checkout-payment-note {
+    @apply flex flex-col items-center gap-1 text-center text-xs text-muted;
+  }
+  .checkout-payment-note > span {
+    @apply inline-flex items-center gap-1.5 font-medium;
+  }
+  /* Checkout Empty State */
+  .checkout-empty-state {
+    @apply flex flex-col items-center gap-4 rounded-card border border-border bg-surface px-6 py-16 text-center shadow-card md:py-24;
+  }
+  .checkout-empty-icon {
+    @apply flex size-20 items-center justify-center rounded-full bg-primary/10 text-primary;
+  }
+  .checkout-empty-state h2 {
+    @apply text-xl font-semibold md:text-2xl;
+  }
+  .checkout-empty-state p {
+    @apply max-w-md text-sm text-muted;
+  }
+}

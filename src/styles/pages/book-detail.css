@@ -65,6 +65,9 @@
   .book-purchase-label {
     @apply text-sm font-medium text-muted;
   }
+  .book-purchase-amount {
+    @apply flex items-baseline gap-1 whitespace-nowrap;
+  }
   .book-purchase-price {
     @apply text-3xl font-bold text-primary xl:text-4xl;
   }

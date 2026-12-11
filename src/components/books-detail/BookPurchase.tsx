@@ -11,8 +11,10 @@ export const BookPurchase = ({ price, onAddToCart }: BookPurchaseProps) => (
   <aside className="book-purchase">
     <div className="book-purchase-pricing">
       <span className="book-purchase-label">Precio</span>
-      <p className="book-purchase-price">{formatCurrency(price)}</p>
-      <span className="book-purchase-currency">COP</span>
+      <p className="book-purchase-amount">
+        <span className="book-purchase-price">{formatCurrency(price)}</span>
+        <span className="book-purchase-currency">COP</span>
+      </p>
     </div>
 
     <Button

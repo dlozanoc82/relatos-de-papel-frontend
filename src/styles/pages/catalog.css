@@ -6,15 +6,12 @@
   .catalog-content {
     @apply flex flex-col gap-6;
   }
-  /* Search heading */
-  .catalog-search-heading {
-    @apply flex flex-wrap items-center justify-between gap-3;
+  /* Catalog heading */
+  .catalog-heading {
+    @apply flex flex-wrap items-center justify-between gap-4;
   }
-  .catalog-search-title {
-    @apply min-w-0 break-words text-xl font-semibold text-foreground md:text-2xl;
-  }
-  .catalog-clear-search {
-    @apply inline-flex items-center gap-2 rounded-button text-sm font-medium text-primary transition-colors hover:text-primary-hover;
+  .catalog-heading-title {
+    @apply text-2xl font-bold tracking-tight text-foreground md:text-3xl lg:text-4xl;
   }
   /* Catalog toolbar */
   .catalog-toolbar {
@@ -24,7 +21,7 @@
     @apply text-sm text-muted;
   }
   .catalog-sort {
-    @apply flex min-w-0 items-center gap-2 sm:gap-3;
+    @apply ml-auto w-full sm:w-[300px];
   }
   .catalog-sort-label {
     @apply shrink-0 whitespace-nowrap text-sm font-medium text-foreground;
@@ -48,7 +45,6 @@
   .catalog-empty > .ui-button {
     @apply mt-2;
   }
-
   /* Carga progresiva del catálogo */
   .catalog-load-more {
     @apply flex w-full justify-center pt-4;

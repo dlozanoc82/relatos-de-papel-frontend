@@ -1,68 +1,44 @@
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
-import { BookOpen, Tablet } from "lucide-react";
-import { BOOK_FORMAT_LABELS, BOOK_EDITION_LABELS } from "../../constants/books";
+import { BookFormatChips } from "./BookFormatChips";
 import { formatCurrency } from "../../utils/currency";
+import type { Book } from "../../types/books";
 
 interface BookCardProps {
-  book: {
-    id: number;
-    title: string;
-    author: string;
-    price: number;
-    cover: string;
-    format: keyof typeof BOOK_FORMAT_LABELS;
-    edition: keyof typeof BOOK_EDITION_LABELS;
-  };
+  book: Book;
 }
 
-export function BookCard({ book }: BookCardProps) {
-  const { id, title, author, price, cover, format, edition } = book;
-
-  const FormatIcon = format === "physical" ? BookOpen : Tablet;
+export const BookCard = ({ book }: BookCardProps) => {
+  const bookPath = `/books/${book.id}`;
 
   return (
     <article className="book-card">
-      <Link
-        to={`/books/${id}`}
-        className="book-card-cover"
-        aria-label={`Ver detalle de ${title}`}
-      >
-        <img
-          src={cover}
-          alt={`Portada de ${title}`}
-          className="book-card-image"
-          loading="lazy"
-        />
+      <Link to={bookPath} className="book-card-cover">
+        <img src={book.cover} alt={book.title} loading="lazy" />
       </Link>
 
       <div className="book-card-content">
-        <div className="book-card-format">
-          <FormatIcon size={14} aria-hidden="true" />
-          <span>{BOOK_FORMAT_LABELS[format]}</span>
+        <div className="book-card-info">
+          <BookFormatChips format={book.format} edition={book.edition} />
+
+          <div className="book-card-heading">
+            <Link to={bookPath}>
+              <h3 className="book-card-title">{book.title}</h3>
+            </Link>
+
+            <p className="book-card-author">{book.author}</p>
+          </div>
         </div>
 
-        <h3 className="book-card-title" title={title}>
-          {title}
-        </h3>
-
-        <p className="book-card-author" title={author}>
-          {author}
-        </p>
-
-        <p className="book-card-edition">{BOOK_EDITION_LABELS[edition]}</p>
-
         <div className="book-card-footer">
-          <p className="book-card-price">{formatCurrency(price)}</p>
+          <span className="book-card-price">{formatCurrency(book.price)}</span>
 
-          <Link
-            to={`/books/${id}`}
-            className="book-card-button"
-            aria-label={`Ver detalle de ${title}`}
-          >
+          <Link to={bookPath} className="book-card-button">
             Ver detalle
+            <ArrowRight size={16} />
           </Link>
         </div>
       </div>
     </article>
   );
-}
+};

@@ -1,39 +1,31 @@
 @layer components {
-  /* ==============================
-     SHARED FORM ELEMENTS
-     ============================== */
-
+  /* Shared form elements */
   .ui-form-label {
     @apply text-sm font-medium;
     color: var(--ui-form-label);
   }
-
   .ui-form-required {
     color: var(--ui-form-error);
   }
-
   .ui-form-description {
     @apply text-xs leading-relaxed;
     color: var(--ui-form-description);
   }
-
   .ui-form-error {
     @apply text-xs font-medium leading-relaxed;
     color: var(--ui-form-error);
   }
 
+  /* Input field */
   .ui-input-field {
     @apply flex min-w-0 flex-col gap-1.5;
   }
-
   .ui-input-field[data-full-width="true"] {
     @apply w-full;
   }
-
   .ui-input-field[data-full-width="false"] {
     @apply w-fit;
   }
-
   .ui-input-control {
     @apply flex min-w-0 items-center gap-2 rounded-input;
     --input-background: var(--ui-input-background);
@@ -51,60 +43,52 @@
       background-color var(--ui-control-transition),
       box-shadow var(--ui-control-transition);
   }
-
   .ui-input {
     @apply min-w-0 flex-1 bg-transparent outline-none;
     width: 100%;
     font-size: var(--ui-control-text-md);
     color: var(--input-text);
   }
-
   .ui-input::placeholder {
     color: var(--input-placeholder);
     opacity: 1;
   }
-
   .ui-input:focus-visible {
     outline: none;
   }
-
   .ui-input-icon {
     @apply inline-flex shrink-0 items-center justify-center;
     color: var(--input-icon);
   }
-
   .ui-input-icon > svg {
     @apply size-5;
   }
 
+  /* Input sizes */
   .ui-input-control[data-size="sm"] {
     min-height: var(--ui-control-height-sm);
     padding-inline: var(--ui-control-padding-sm);
   }
-
   .ui-input-control[data-size="sm"] .ui-input {
     font-size: var(--ui-control-text-sm);
   }
-
   .ui-input-control[data-size="lg"] {
     min-height: var(--ui-control-height-lg);
     padding-inline: var(--ui-control-padding-lg);
   }
-
   .ui-input-control[data-size="lg"] .ui-input {
     font-size: var(--ui-control-text-lg);
   }
 
+  /* Input variants */
   .ui-input-control[data-variant="filled"] {
     --input-background: var(--ui-surface-hover);
     --input-border: transparent;
   }
-
   .ui-input-control[data-variant="ghost"] {
     --input-background: transparent;
     --input-border: transparent;
   }
-
   .ui-input-control[data-variant="inverse"] {
     --input-background: var(--ui-on-primary);
     --input-text: var(--ui-primary);
@@ -114,44 +98,31 @@
     --input-icon: var(--ui-primary);
   }
 
+  /* Input states */
   .ui-input-control:focus-within {
     border-color: var(--input-focus);
     box-shadow: 0 0 0 var(--ui-control-focus-width)
       color-mix(in srgb, var(--input-focus) 25%, transparent);
   }
-
   .ui-input-control[data-invalid="true"] {
     --input-border: var(--ui-input-error);
     --input-focus: var(--ui-input-error);
   }
-
   .ui-input-control[data-disabled="true"] {
     --input-background: var(--ui-input-disabled);
     @apply cursor-not-allowed;
     opacity: var(--ui-control-disabled-opacity);
   }
-
   .ui-input:disabled {
     @apply cursor-not-allowed;
   }
-
   .ui-input-field[data-disabled="true"] .ui-form-label {
     opacity: var(--ui-control-disabled-opacity);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .ui-input-control {
-      transition: none;
-    }
-  }
-
-  /* ==============================
-   CHECKBOX
-   ============================== */
-
+  /* Checkbox field */
   .ui-checkbox-field {
     @apply flex min-w-0 flex-col gap-1;
-
     --checkbox-size: var(--ui-checkbox-size-md);
     --checkbox-background: var(--ui-checkbox-background);
     --checkbox-border: var(--ui-checkbox-border);
@@ -160,80 +131,55 @@
     --checkbox-label: var(--ui-form-label);
     --checkbox-focus: var(--ui-input-focus);
   }
-
   .ui-checkbox-control {
     @apply inline-flex w-fit cursor-pointer items-center gap-2.5;
-
     min-height: var(--ui-control-height-md);
   }
-
   .ui-checkbox-box {
     @apply relative inline-flex shrink-0 items-center justify-center;
-
     width: var(--checkbox-size);
     height: var(--checkbox-size);
   }
-
   .ui-checkbox-input {
-    @apply absolute inset-0 z-10 m-0 h-full w-full
-    cursor-pointer opacity-0;
+    @apply absolute inset-0 z-10 m-0 h-full w-full cursor-pointer opacity-0;
   }
-
   .ui-checkbox-indicator {
     @apply inline-flex h-full w-full items-center justify-center;
-
     background-color: var(--checkbox-background);
     border: var(--ui-control-border-width) solid var(--checkbox-border);
-
     border-radius: var(--ui-checkbox-radius);
-
     transition:
       background-color var(--ui-control-transition),
       border-color var(--ui-control-transition);
   }
-
   .ui-checkbox-checkmark {
     @apply opacity-0;
-
     width: 80%;
     height: 80%;
     stroke-width: 3;
-
     color: var(--checkbox-checkmark);
-
     transition: opacity var(--ui-control-transition);
   }
-
   .ui-checkbox-label {
     @apply text-sm leading-relaxed;
-
     color: var(--checkbox-label);
   }
 
-  /* ==============================
-   CHECKBOX SIZES
-   ============================== */
-
+  /* Checkbox sizes */
   .ui-checkbox-field[data-size="sm"] {
     --checkbox-size: var(--ui-checkbox-size-sm);
   }
-
   .ui-checkbox-field[data-size="sm"] .ui-checkbox-label {
     @apply text-xs;
   }
-
   .ui-checkbox-field[data-size="lg"] {
     --checkbox-size: var(--ui-checkbox-size-lg);
   }
-
   .ui-checkbox-field[data-size="lg"] .ui-checkbox-label {
     @apply text-base;
   }
 
-  /* ==============================
-   CHECKBOX VARIANTS
-   ============================== */
-
+  /* Checkbox variants */
   .ui-checkbox-field[data-variant="inverse"] {
     --checkbox-background: var(--ui-checkbox-inverse-background);
     --checkbox-border: var(--ui-checkbox-inverse-border);
@@ -242,60 +188,38 @@
     --checkbox-label: var(--ui-checkbox-inverse-label);
     --checkbox-focus: var(--ui-checkbox-inverse-border);
   }
-
   .ui-checkbox-field[data-variant="inverse"] .ui-form-description {
     color: var(--checkbox-label);
   }
 
-  /* ==============================
-   CHECKBOX STATES
-   ============================== */
-
+  /* Checkbox states */
   .ui-checkbox-input:checked + .ui-checkbox-indicator {
     background-color: var(--checkbox-checked);
     border-color: var(--checkbox-checked);
   }
-
   .ui-checkbox-input:checked + .ui-checkbox-indicator .ui-checkbox-checkmark {
     @apply opacity-100;
   }
-
   .ui-checkbox-input:focus-visible + .ui-checkbox-indicator {
     outline: var(--ui-control-focus-width) solid var(--checkbox-focus);
-
     outline-offset: 3px;
   }
-
   .ui-checkbox-field[data-invalid="true"] {
     --checkbox-border: var(--ui-input-error);
     --checkbox-focus: var(--ui-input-error);
   }
-
   .ui-checkbox-field[data-invalid="true"] .ui-checkbox-indicator {
     border-color: var(--ui-input-error);
   }
-
   .ui-checkbox-field[data-disabled="true"] {
     opacity: var(--ui-control-disabled-opacity);
   }
-
   .ui-checkbox-field[data-disabled="true"] .ui-checkbox-control,
   .ui-checkbox-input:disabled {
     @apply cursor-not-allowed;
   }
 
-  /* ==============================
-   ACCESSIBILITY
-   ============================== */
-
-  @media (prefers-reduced-motion: reduce) {
-    .ui-checkbox-indicator,
-    .ui-checkbox-checkmark {
-      transition: none;
-    }
-  }
-
-  /* Select field */
+  /* Native select field */
   .ui-select-field {
     @apply flex min-w-0 flex-col gap-1.5;
   }
@@ -307,10 +231,6 @@
   }
   .ui-select-control {
     @apply relative flex min-w-0 items-center rounded-input border border-border bg-surface transition-colors;
-  }
-  .ui-select-control:focus-within {
-    @apply border-primary;
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-primary) 25%, transparent);
   }
   .ui-select {
     @apply w-full min-w-0 cursor-pointer appearance-none rounded-input bg-transparent text-sm text-foreground outline-none;
@@ -324,7 +244,8 @@
   .ui-select-icon {
     @apply pointer-events-none absolute right-3 shrink-0 text-muted;
   }
-  /* Select sizes */
+
+  /* Native select sizes */
   .ui-select-control[data-size="sm"] .ui-select {
     @apply min-h-9 py-1.5 pl-3 pr-9;
   }
@@ -334,17 +255,137 @@
   .ui-select-control[data-size="lg"] .ui-select {
     @apply min-h-[52px] py-3 pl-5 pr-11 text-base;
   }
-  /* Select states */
+
+  /* Native select states */
+  .ui-select-control:focus-within {
+    @apply border-primary;
+    box-shadow: 0 0 0 var(--ui-control-focus-width)
+      color-mix(in srgb, var(--ui-primary) 25%, transparent);
+  }
   .ui-select-control[data-invalid="true"] {
     @apply border-error;
   }
   .ui-select-control[data-invalid="true"]:focus-within {
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-error) 25%, transparent);
+    @apply border-error;
+    box-shadow: 0 0 0 var(--ui-control-focus-width)
+      color-mix(in srgb, var(--ui-error) 25%, transparent);
   }
   .ui-select-control[data-disabled="true"] {
-    @apply opacity-50;
+    @apply cursor-not-allowed;
+    opacity: var(--ui-control-disabled-opacity);
   }
   .ui-select:disabled {
     @apply cursor-not-allowed;
+  }
+
+  /* Dropdown select */
+  .ui-dropdown-select {
+    @apply relative w-full min-w-0;
+    --dropdown-selected-background: color-mix(
+      in srgb,
+      var(--ui-primary) 10%,
+      var(--ui-surface)
+    );
+    --dropdown-selected-text: var(--ui-primary);
+  }
+  [data-theme="dark"] .ui-dropdown-select {
+    --dropdown-selected-background: #40312a;
+    --dropdown-selected-text: #e7c5ac;
+  }
+  .ui-dropdown-trigger {
+    @apply flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-input border border-border bg-surface text-left transition-colors;
+    min-height: var(--ui-control-height-md);
+    padding-inline: var(--ui-control-padding-md);
+  }
+  .ui-dropdown-left-icon {
+    @apply pointer-events-none inline-flex shrink-0 items-center justify-center text-muted;
+  }
+  .ui-dropdown-left-icon > svg {
+    @apply size-[18px];
+  }
+  .ui-dropdown-prefix {
+    @apply pointer-events-none shrink-0 whitespace-nowrap text-sm font-normal text-muted;
+  }
+  .ui-dropdown-value {
+    @apply pointer-events-none min-w-0 flex-1 truncate text-sm font-medium text-foreground;
+  }
+  .ui-dropdown-chevron {
+    @apply pointer-events-none ml-auto shrink-0 text-muted transition-transform duration-200;
+  }
+
+  /* Dropdown menu */
+  .ui-dropdown-menu {
+    @apply absolute top-full right-0 left-0 z-30 mt-2 flex max-h-64 flex-col gap-1 overflow-y-auto rounded-input border border-border bg-surface p-1.5 shadow-lg;
+    animation: dropdown-enter 150ms ease-out;
+  }
+  .ui-dropdown-option {
+    @apply flex min-h-10 cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2 text-sm text-foreground transition-colors;
+  }
+  .ui-dropdown-option[data-active="true"] {
+    @apply bg-surface-hover;
+  }
+  .ui-dropdown-option[aria-selected="true"] {
+    @apply font-medium;
+    background-color: var(--dropdown-selected-background);
+    color: var(--dropdown-selected-text);
+  }
+  .ui-dropdown-option[data-active="true"][aria-selected="true"] {
+    background-color: color-mix(
+      in srgb,
+      var(--dropdown-selected-text) 8%,
+      var(--dropdown-selected-background)
+    );
+  }
+  .ui-dropdown-check {
+    @apply shrink-0;
+    color: var(--dropdown-selected-text);
+  }
+
+  /* Dropdown states */
+  .ui-dropdown-trigger:not(:disabled):hover {
+    @apply border-muted;
+  }
+  .ui-dropdown-trigger:focus-visible,
+  .ui-dropdown-select[data-open="true"] .ui-dropdown-trigger {
+    @apply border-primary outline-none;
+    box-shadow: 0 0 0 var(--ui-control-focus-width)
+      color-mix(in srgb, var(--ui-primary) 25%, transparent);
+  }
+  .ui-dropdown-select[data-open="true"] .ui-dropdown-chevron {
+    @apply rotate-180;
+  }
+  .ui-dropdown-select[data-disabled="true"] {
+    opacity: var(--ui-control-disabled-opacity);
+  }
+  .ui-dropdown-trigger:disabled {
+    @apply cursor-not-allowed;
+  }
+
+  /* Dropdown animation */
+  @keyframes dropdown-enter {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    .ui-input-control,
+    .ui-checkbox-indicator,
+    .ui-checkbox-checkmark,
+    .ui-select-control,
+    .ui-dropdown-trigger,
+    .ui-dropdown-option,
+    .ui-dropdown-chevron {
+      transition: none;
+    }
+    .ui-dropdown-menu {
+      animation: none;
+    }
   }
 }

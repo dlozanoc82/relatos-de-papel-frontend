@@ -37,6 +37,7 @@
 @import "./pages/book-detail.css";
 @import "./pages/profile.css";
 @import "./pages/order-detail.css";
+@import "./pages/checkout.css";
 
 /* Dark Mode */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

@@ -1,36 +1,48 @@
 import { useState } from "react";
-import type { ComponentProps } from "react";
 import { useSearchParams } from "react-router";
 import { Container } from "../components/ui/Container";
 import { Breadcrumb } from "../components/ui/BreadCrumb";
-import { BookGrid } from "../components/books/BookGrid";
 import { CatalogToolbar } from "../components/catalog/CatalogToolbar";
-import { BOOKS_MOCK } from "../mocks/books.mock";
+import { CatalogResults } from "../components/catalog/CatalogResults";
+import { CatalogHeading } from "../components/catalog/CatalogHeading";
+import { CATALOG_SECTIONS, type CatalogSortOption } from "../constants/catalog";
+import { getBooksBySection } from "../services/bookService";
+import { getCatalogSection } from "../utils/catalogSection";
 import { filterBooksByTitle } from "../utils/bookSearch";
 import { sortBooks } from "../utils/bookSort";
-import type { CatalogSortOption } from "../constants/catalog";
-import { CatalogResults } from "../components/catalog/CatalogResults";
-import { CatalogSearchHeading } from "../components/catalog/CatalogSearchHeading";
-
-type CatalogBooks = ComponentProps<typeof BookGrid>["books"];
 
 export const CatalogPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [sortOption, setSortOption] = useState<CatalogSortOption>("default");
 
   const query = (searchParams.get("q") ?? "").trim();
+  const section = getCatalogSection(searchParams.get("section"));
+  const sectionTitle = section ? CATALOG_SECTIONS[section] : null;
 
-  const filteredBooks = filterBooksByTitle(BOOKS_MOCK, query);
-  const books = sortBooks(filteredBooks, sortOption) as CatalogBooks;
+  const sectionBooks = getBooksBySection(section);
+  const filteredBooks = filterBooksByTitle(sectionBooks, query);
+  const books = sortBooks(filteredBooks, sortOption);
 
   const breadcrumbItems = [
     { label: "Inicio", path: "/" },
     { label: "Catálogo", path: "/books" },
+    ...(sectionTitle
+      ? [
+          {
+            label: sectionTitle,
+            path: `/books?section=${section}`,
+          },
+        ]
+      : []),
     ...(query ? [{ label: "Resultados de búsqueda" }] : []),
   ];
 
   const handleClearSearch = () => {
-    setSearchParams({});
+    const nextParams = new URLSearchParams(searchParams);
+
+    nextParams.delete("q");
+
+    setSearchParams(nextParams);
   };
 
   return (
@@ -39,7 +51,8 @@ export const CatalogPage = () => {
         <div className="catalog-content">
           <Breadcrumb items={breadcrumbItems} />
 
-          <CatalogSearchHeading
+          <CatalogHeading
+            sectionTitle={sectionTitle}
             query={query}
             onClearSearch={handleClearSearch}
           />
@@ -51,7 +64,7 @@ export const CatalogPage = () => {
           />
 
           <CatalogResults
-            key={JSON.stringify([query, sortOption])}
+            key={JSON.stringify([section, query, sortOption])}
             books={books}
             onClearSearch={handleClearSearch}
           />

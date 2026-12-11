@@ -6,70 +6,42 @@
   }
 
   /* Book Card */
+  /* Book Card */
   .book-card {
-    @apply flex h-full min-w-0 flex-col overflow-hidden
-        rounded-card border border-border bg-surface
-        transition-shadow duration-300
-        hover:shadow-card;
+    @apply flex h-full min-w-0 flex-col overflow-hidden rounded-card border border-border bg-surface shadow-card transition-shadow duration-200 hover:shadow-lg;
   }
-
-  /* Book Cover */
   .book-card-cover {
-    @apply flex aspect-[4/5] items-center justify-center
-        overflow-hidden bg-surface-hover p-4 sm:p-6;
+    @apply flex aspect-[4/5] items-center justify-center overflow-hidden bg-surface-hover p-6;
   }
-
-  .book-card-image {
-    @apply h-full w-full object-contain
-        transition-transform duration-300;
+  .book-card-cover img {
+    @apply h-full w-full object-contain transition-transform duration-300;
   }
-
-  .book-card-cover:hover .book-card-image {
-    @apply scale-[1.03];
+  .book-card:hover .book-card-cover img {
+    @apply scale-105;
   }
-
-  /* Book Content */
   .book-card-content {
-    @apply flex flex-1 flex-col gap-2
-        p-3 sm:p-4;
+    @apply flex flex-1 flex-col gap-4 p-4;
   }
-
-  .book-card-format {
-    @apply flex items-center gap-1.5
-        text-xs font-medium text-primary;
+  .book-card-info {
+    @apply flex flex-col gap-2;
   }
-
+  .book-card-heading {
+    @apply flex flex-col gap-1;
+  }
   .book-card-title {
-    @apply h-10 line-clamp-2 font-body
-        text-sm font-semibold leading-5 text-foreground
-        sm:h-12 sm:text-base sm:leading-6;
+    @apply line-clamp-2 text-xl font-semibold leading-snug text-foreground transition-colors hover:text-primary mt-1;
   }
-
   .book-card-author {
-    @apply h-10 line-clamp-2 text-xs
-        leading-5 text-muted sm:text-sm;
+    @apply line-clamp-1 text-sm text-muted;
   }
-
-  .book-card-edition {
-    @apply h-5 truncate text-xs leading-5 text-muted;
-  }
-
-  /* Book Footer */
   .book-card-footer {
-    @apply mt-auto flex flex-col gap-3 pt-3;
+    @apply mt-auto flex flex-col gap-3;
   }
-
   .book-card-price {
-    @apply whitespace-nowrap text-lg font-bold
-        leading-7 text-primary sm:text-xl;
+    @apply text-xl font-bold text-foreground tabular-nums;
   }
-
   .book-card-button {
-    @apply flex min-h-11 w-full items-center
-        justify-center rounded-button bg-primary
-        px-2 py-2 text-center text-sm font-semibold
-        text-on-primary transition-colors duration-200
-        hover:bg-primary-hover;
+    @apply inline-flex h-10 w-full items-center justify-center gap-2 rounded-button bg-primary px-4 text-sm font-medium text-on-primary transition-colors hover:bg-primary-hover;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -82,5 +54,25 @@
     .book-card-cover:hover .book-card-image {
       transform: none;
     }
+  }
+  /* Book Format Chips */
+  .book-format-chips {
+    @apply flex flex-wrap items-center gap-2;
+  }
+  .book-format-chip,
+  .book-edition-chip {
+    @apply inline-flex h-7 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-center text-xs font-medium leading-none;
+  }
+  .book-format-chip {
+    @apply bg-primary/10 text-primary;
+  }
+  .book-format-chip svg {
+    @apply shrink-0;
+  }
+  .book-edition-chip {
+    @apply bg-surface-hover text-muted;
+  }
+  [data-theme="dark"] .book-format-chip {
+    @apply bg-[#40312a] text-[#e7c5ac];
   }
 }

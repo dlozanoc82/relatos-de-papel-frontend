@@ -8,13 +8,20 @@ interface OrderSummaryProps {
 }
 
 export const OrderSummary = ({ items, total }: OrderSummaryProps) => {
-  const physicalTotal = items
-    .filter((item) => item.book?.format === "physical")
-    .reduce((sum, item) => sum + item.total, 0);
+  const physicalItems = items.filter(({ book }) => book?.format === "physical");
+  const digitalItems = items.filter(({ book }) => book?.format === "digital");
 
-  const digitalTotal = items
-    .filter((item) => item.book?.format === "digital")
-    .reduce((sum, item) => sum + item.total, 0);
+  const physicalQuantity = physicalItems.reduce(
+    (sum, item) => sum + item.quantity,
+    0,
+  );
+  const digitalQuantity = digitalItems.reduce(
+    (sum, item) => sum + item.quantity,
+    0,
+  );
+
+  const physicalTotal = physicalItems.reduce((sum, item) => sum + item.total, 0);
+  const digitalTotal = digitalItems.reduce((sum, item) => sum + item.total, 0);
 
   const unavailableTotal = items
     .filter((item) => !item.book)
@@ -30,15 +37,19 @@ export const OrderSummary = ({ items, total }: OrderSummaryProps) => {
       </header>
 
       <dl className="order-summary-values">
-        <div className="order-summary-row">
-          <dt>Libros físicos</dt>
-          <dd>{formatCurrency(physicalTotal)}</dd>
-        </div>
+        {physicalQuantity > 0 && (
+          <div className="order-summary-row">
+            <dt>Libros físicos ({physicalQuantity})</dt>
+            <dd>{formatCurrency(physicalTotal)}</dd>
+          </div>
+        )}
 
-        <div className="order-summary-row">
-          <dt>Libros digitales</dt>
-          <dd>{formatCurrency(digitalTotal)}</dd>
-        </div>
+        {digitalQuantity > 0 && (
+          <div className="order-summary-row">
+            <dt>Libros digitales ({digitalQuantity})</dt>
+            <dd>{formatCurrency(digitalTotal)}</dd>
+          </div>
+        )}
 
         {unavailableTotal > 0 && (
           <div className="order-summary-row">

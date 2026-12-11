@@ -1,5 +1,5 @@
 import { useId } from "react";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 
 interface SelectOption {
@@ -16,6 +16,8 @@ interface SelectProps extends Omit<ComponentPropsWithoutRef<"select">, "size"> {
   size?: "sm" | "md" | "lg";
   fullWidth?: boolean;
   placeholder?: string;
+  prefix?: string;
+  leftIcon?: ReactNode;
 }
 
 export function Select({
@@ -26,6 +28,8 @@ export function Select({
   size = "md",
   fullWidth = true,
   placeholder,
+  prefix,
+  leftIcon,
   id,
   disabled,
   required,
@@ -66,6 +70,18 @@ export function Select({
         data-invalid={isInvalid}
         data-disabled={disabled}
       >
+        {leftIcon && (
+          <span className="ui-select-left-icon" aria-hidden="true">
+            {leftIcon}
+          </span>
+        )}
+
+        {prefix && (
+          <span className="ui-select-prefix" aria-hidden="true">
+            {prefix}
+          </span>
+        )}
+
         <select
           {...props}
           id={selectId}
