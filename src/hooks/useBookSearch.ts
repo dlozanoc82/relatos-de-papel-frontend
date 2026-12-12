@@ -16,17 +16,20 @@ export function useBookSearch() {
 
   const [searchTerm, setSearchTerm] = useState(committedQuery);
   const [isOpen, setIsOpen] = useState(false);
+  const [lastLocationKey, setLastLocationKey] = useState(location.key);
+
+  // Sincroniza el campo con la URL tras cada navegación
+  if (lastLocationKey !== location.key) {
+    setLastLocationKey(location.key);
+    setSearchTerm(committedQuery);
+    setIsOpen(false);
+  }
 
   const matches = filterBooksByTitle(BOOKS_MOCK, searchTerm);
   const suggestions = matches.slice(0, MAX_SUGGESTIONS);
 
   const showSuggestions =
     isOpen && searchTerm.trim().length >= MIN_SEARCH_LENGTH;
-
-  useEffect(() => {
-    setSearchTerm(committedQuery);
-    setIsOpen(false);
-  }, [location.key, committedQuery]);
 
   useEffect(() => {
     function handleOutsideClick(event: PointerEvent) {
