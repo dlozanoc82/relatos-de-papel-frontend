@@ -1,75 +1,65 @@
-# React + TypeScript + Vite
+# Relatos de Papel — Front-end
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SPA de una librería en línea desarrollada con **React 19**, **TypeScript**, **React Router** y **Tailwind CSS** sobre **Vite**. Actividad 1 de la asignatura *Desarrollo Web: Full Stack* (Máster UNIR).
 
-Currently, two official plugins are available:
+Los datos se simulan con *mocks* (`src/mocks`): catálogo de libros, usuarios y pedidos. El carrito, la sesión y los pedidos nuevos se guardan en `localStorage`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Credenciales de prueba
 
-## React Compiler
+| Correo | Contraseña |
+|---|---|
+| santiago@example.com | Santiago123* |
+| valentina@example.com | Valentina123* |
+| andres@example.com | Andres123* |
+| mariana@example.com | Mariana123* |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Ejecución local
 
-## Expanding the ESLint configuration
+Requisitos: Node.js 20.19+ o 22.12+.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # compila a dist/
+npm run preview   # sirve el build de producción
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Rutas
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Ruta | Vista | Protegida |
+|---|---|---|
+| `/` | Landing (vista de acceso) | No |
+| `/login` | Inicio de sesión → redirige a `/profile` | No |
+| `/books` | Página principal: catálogo con búsqueda por título | No |
+| `/books/:id` | Detalle del libro y botón *Añadir al carrito* | No |
+| `/checkout` | Resumen y pago simulado | Sí |
+| `/profile` | Datos del usuario y últimos 5 pedidos | Sí |
+| `/profile/orders/:id` | Detalle de un pedido | Sí |
+| `*` | Página no encontrada | No |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Las rutas protegidas pasan por `RouteGuard`, que redirige a `/login` si no hay sesión.
+
+## Estado global y hooks
+
+- **Contextos:** `AuthContext` (sesión), `CartContext` (carrito y drawer), `ThemeContext` (modo claro/oscuro).
+- **Custom hooks:** `useBookSearch` (búsqueda con sugerencias sincronizada con la URL), `useCheckoutSummary`, `useLoadMore` (carga progresiva del catálogo), `useAuth`, `useCart` y `useTheme`.
+
+## Estructura
 
 ```
+src/
+  components/   componentes por dominio (cart, catalog, checkout, landing, ui...)
+  context/      proveedores de Auth, Cart y Theme
+  hooks/        custom hooks
+  layouts/      MainLayout (navbar, footer y carrito)
+  mocks/        datos de prueba
+  pages/        vistas enrutadas
+  routes/       AppRouter y RouteGuard
+  services/     acceso a mocks y localStorage
+  styles/       CSS por componente y página (Tailwind @apply)
+```
+
+## Despliegue
+
+Desplegado en **Vercel** (preset Vite, salida `dist`). El archivo `vercel.json` redirige todas las rutas a `index.html` para que React Router funcione al recargar.

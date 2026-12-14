@@ -34,6 +34,16 @@ export const LoginPage = () => {
 
             <LoginForm />
 
+            <aside className="login-demo" aria-label="Credenciales de prueba">
+              <p className="login-demo-title">Credenciales de prueba</p>
+              <p>
+                Correo: <code>santiago@example.com</code>
+              </p>
+              <p>
+                Contraseña: <code>Santiago123*</code>
+              </p>
+            </aside>
+
             <footer className="login-footer">
               <Link to="/" className="login-back-link">
                 <ArrowLeft size={18} aria-hidden="true" />

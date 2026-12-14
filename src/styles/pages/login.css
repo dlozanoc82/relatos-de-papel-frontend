@@ -30,6 +30,19 @@
     @apply text-sm leading-relaxed text-muted md:text-base;
   }
 
+  /* Credenciales de prueba */
+  .login-demo {
+    @apply flex flex-col gap-1 rounded-card border border-dashed border-border bg-surface-hover px-4 py-3 text-sm text-muted;
+  }
+
+  .login-demo-title {
+    @apply font-semibold text-foreground;
+  }
+
+  .login-demo code {
+    @apply font-mono text-foreground;
+  }
+
   /* Login footer */
   .login-footer {
     @apply flex justify-center border-t border-border pt-6;
