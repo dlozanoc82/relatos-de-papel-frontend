@@ -210,7 +210,9 @@
   }
   @media (prefers-reduced-motion: no-preference) {
     .order-confirmation[open] {
-      transition: opacity 180ms ease-out, transform 180ms ease-out;
+      transition:
+        opacity 180ms ease-out,
+        transform 180ms ease-out;
       @starting-style {
         opacity: 0;
         transform: translateY(10px) scale(0.97);
