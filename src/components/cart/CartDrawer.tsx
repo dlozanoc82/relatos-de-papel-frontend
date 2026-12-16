@@ -1,29 +1,10 @@
 import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
-import { X } from "lucide-react";
-import { IconButton } from "../ui/IconButton";
 import { CartItem } from "./CartItem";
 import { CartSummary } from "./CartSummary";
 import { CartEmptyState } from "./CartEmptyState";
+import { CartHeader } from "./CartHeader";
 import { useCart } from "../../hooks/useCart";
-
-interface CartHeaderProps {
-  totalItems: number;
-  onClose: () => void;
-}
-
-// Encabezado del carrito
-const CartHeader = ({ totalItems, onClose }: CartHeaderProps) => (
-  <header className="cart-header">
-    <h2 id="cart-title" className="cart-title">
-      Mi carrito ({totalItems})
-    </h2>
-
-    <IconButton aria-label="Cerrar carrito" onClick={onClose}>
-      <X size={24} />
-    </IconButton>
-  </header>
-);
 
 // Drawer del carrito
 export const CartDrawer = () => {

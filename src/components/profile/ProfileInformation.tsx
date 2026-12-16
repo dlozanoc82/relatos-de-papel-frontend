@@ -1,23 +1,10 @@
 import type { User } from "../../types/user";
 import { formatMonthYear } from "../../utils/date";
+import { ProfileField } from "./ProfileField";
 
 interface ProfileInformationProps {
   user: User;
 }
-
-interface ProfileFieldProps {
-  label: string;
-  value: string;
-}
-
-const ProfileField = ({ label, value }: ProfileFieldProps) => {
-  return (
-    <div className="profile-field">
-      <dt>{label}</dt>
-      <dd>{value}</dd>
-    </div>
-  );
-};
 
 export const ProfileInformation = ({ user }: ProfileInformationProps) => {
   const fullName = `${user.firstName} ${user.lastName}`;

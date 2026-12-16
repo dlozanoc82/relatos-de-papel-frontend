@@ -1,53 +1,14 @@
-import { Minus, Plus, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { IconButton } from "../ui/IconButton";
 import { useCart } from "../../hooks/useCart";
 import type { CartItemDetail } from "../../types/cart";
 import { BOOK_FORMAT_LABELS, BOOK_EDITION_LABELS } from "../../constants/books";
-import { MIN_CART_QUANTITY } from "../../constants/cart";
 import { formatCurrency } from "../../utils/currency";
+import { CartItemQuantity } from "./CartItemQuantity";
 
 interface CartItemProps {
   item: CartItemDetail;
 }
-
-interface CartItemQuantityProps {
-  quantity: number;
-  isDigital: boolean;
-  onIncrease: () => void;
-  onDecrease: () => void;
-}
-
-// Selector de cantidad
-const CartItemQuantity = ({
-  quantity,
-  isDigital,
-  onIncrease,
-  onDecrease,
-}: CartItemQuantityProps) => (
-  <div className="cart-item-quantity">
-    <button
-      type="button"
-      className="cart-quantity-button"
-      aria-label="Disminuir cantidad"
-      disabled={quantity <= MIN_CART_QUANTITY || isDigital}
-      onClick={onDecrease}
-    >
-      <Minus size={14} />
-    </button>
-
-    <span className="cart-quantity-value">{quantity}</span>
-
-    <button
-      type="button"
-      className="cart-quantity-button"
-      aria-label="Aumentar cantidad"
-      disabled={isDigital}
-      onClick={onIncrease}
-    >
-      <Plus size={14} />
-    </button>
-  </div>
-);
 
 // Producto del carrito
 export const CartItem = ({ item }: CartItemProps) => {

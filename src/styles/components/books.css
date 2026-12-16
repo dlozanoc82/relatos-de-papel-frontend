@@ -6,7 +6,6 @@
   }
 
   /* Book Card */
-  /* Book Card */
   .book-card {
     @apply flex h-full min-w-0 flex-col overflow-hidden rounded-card border border-border bg-surface shadow-card transition-shadow duration-200 hover:shadow-lg;
   }

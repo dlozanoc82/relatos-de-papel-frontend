@@ -2,30 +2,12 @@ import { useParams } from "react-router";
 import { Container } from "../components/ui/Container";
 import { Breadcrumb } from "../components/ui/BreadCrumb";
 import { getBookById } from "../services/bookService";
-import type { Book } from "../types/books";
+import { BookCover } from "../components/books-detail/BookCover";
 import { BookOverview } from "../components/books-detail/BookOverview";
 import { BookPurchase } from "../components/books-detail/BookPurchase";
 import { BookSpecifications } from "../components/books-detail/BookSpecifications";
 import { BookNotFound } from "../components/books-detail/BookNotFound";
 import { useCart } from "../hooks/useCart";
-
-interface BookCoverProps {
-  cover: Book["cover"];
-  title: Book["title"];
-}
-
-// Portada del libro
-const BookCover = ({ cover, title }: BookCoverProps) => (
-  <div className="book-detail-cover">
-    <img
-      src={cover}
-      alt={`Portada ilustrativa de ${title}`}
-      className="book-detail-image"
-      width={400}
-      height={600}
-    />
-  </div>
-);
 
 // Página de detalle
 export const BookDetailPage = () => {

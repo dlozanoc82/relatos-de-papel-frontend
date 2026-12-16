@@ -1,22 +1,10 @@
 import { BOOK_FORMAT_LABELS, BOOK_EDITION_LABELS } from "../../constants/books";
 import type { Book } from "../../types/books";
+import { SpecificationRow } from "./SpecificationRow";
 
 interface BookSpecificationsProps {
   book: Book;
 }
-
-interface SpecificationRowProps {
-  label: string;
-  value: string | number;
-}
-
-// Fila de características
-const SpecificationRow = ({ label, value }: SpecificationRowProps) => (
-  <div className="book-specification-row">
-    <dt className="book-specification-label">{label}</dt>
-    <dd className="book-specification-value">{value}</dd>
-  </div>
-);
 
 // Ficha técnica del libro
 export const BookSpecifications = ({ book }: BookSpecificationsProps) => {

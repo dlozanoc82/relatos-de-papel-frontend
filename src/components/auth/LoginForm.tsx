@@ -1,28 +1,11 @@
 import { useState, type FormEvent } from "react";
 import { useLocation, useNavigate } from "react-router";
-import { Mail, LockKeyhole, Eye, EyeOff, ArrowRight } from "lucide-react";
+import { Mail, LockKeyhole, ArrowRight } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 import { AUTH_ERROR_MESSAGES } from "../../constants/auth";
 import { Input } from "../ui/forms/Input";
 import { Button } from "../ui/Button";
-
-interface PasswordToggleProps {
-  showPassword: boolean;
-  onToggle: () => void;
-}
-
-const PasswordToggle = ({ showPassword, onToggle }: PasswordToggleProps) => {
-  return (
-    <button
-      type="button"
-      className="login-password-toggle"
-      aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
-      onClick={onToggle}
-    >
-      {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-    </button>
-  );
-};
+import { PasswordToggle } from "./PasswordToggle";
 
 export const LoginForm = () => {
   const [email, setEmail] = useState("");

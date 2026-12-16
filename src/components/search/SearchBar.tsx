@@ -1,8 +1,9 @@
 import type { FormEvent } from "react";
-import { Search, X } from "lucide-react";
+import { Search } from "lucide-react";
 import { Input } from "../ui/forms/Input";
 import { Button } from "../ui/Button";
 import { SearchSuggestions } from "./SearchSuggestions";
+import { ClearSearchButton } from "./ClearSearchButton";
 import { useBookSearch } from "../../hooks/useBookSearch";
 
 export function SearchBar() {
@@ -57,18 +58,5 @@ export function SearchBar() {
         />
       )}
     </div>
-  );
-}
-
-function ClearSearchButton({ onClick }: { onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      className="search-clear"
-      aria-label="Limpiar búsqueda"
-      onClick={onClick}
-    >
-      <X size={18} />
-    </button>
   );
 }
