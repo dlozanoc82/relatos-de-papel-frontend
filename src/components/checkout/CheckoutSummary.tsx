@@ -5,9 +5,13 @@ import { formatCurrency } from "../../utils/currency";
 
 interface CheckoutSummaryProps {
   onPayment: () => void;
+  paymentFailed: boolean;
 }
 
-export const CheckoutSummary = ({ onPayment }: CheckoutSummaryProps) => {
+export const CheckoutSummary = ({
+  onPayment,
+  paymentFailed,
+}: CheckoutSummaryProps) => {
   const {
     physicalQuantity,
     digitalQuantity,
@@ -53,6 +57,13 @@ export const CheckoutSummary = ({ onPayment }: CheckoutSummaryProps) => {
           </dd>
         </div>
       </dl>
+
+      {paymentFailed && (
+        <p className="checkout-payment-error" role="alert">
+          No se pudo registrar el pedido. Tus libros siguen en el carrito.
+          Inténtalo de nuevo.
+        </p>
+      )}
 
       <Button
         variant="primary"

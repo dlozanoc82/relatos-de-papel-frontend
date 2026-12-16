@@ -111,6 +111,112 @@
   .checkout-payment-note > span {
     @apply inline-flex items-center gap-1.5 font-medium;
   }
+  .checkout-payment-error {
+    @apply rounded-button border border-error/30 bg-error/5 p-3 text-sm text-error;
+  }
+  /* Confirmación del pedido */
+  body:has(.order-confirmation[open]) {
+    @apply overflow-hidden;
+  }
+  .order-confirmation {
+    @apply fixed inset-0 m-auto w-md max-w-[calc(100%-2rem)] max-h-[calc(100dvh-2rem)]
+      overflow-y-auto overscroll-contain rounded-3xl border border-border bg-surface
+      px-4 pt-8 pb-4 text-center text-foreground shadow-2xl sm:px-8 sm:pt-10 sm:pb-6;
+    background-image: radial-gradient(
+      ellipse 80% 40% at 50% 0%,
+      color-mix(in srgb, var(--ui-accent) 12%, transparent),
+      transparent
+    );
+  }
+  .order-confirmation::backdrop {
+    @apply bg-stone-950/55 backdrop-blur-sm;
+  }
+  .order-confirmation .ui-icon-button {
+    @apply absolute top-3 right-3 text-muted hover:text-foreground;
+  }
+  .order-confirmation-icon {
+    @apply relative mx-auto mb-5 flex size-20 items-center justify-center rounded-full bg-accent/15 text-primary;
+  }
+  .order-confirmation-icon > span {
+    @apply absolute -right-1 bottom-0 flex size-8 items-center justify-center rounded-full border-3 border-surface bg-success text-on-primary;
+  }
+  .order-confirmation-sparkle {
+    @apply absolute -right-3 top-1 fill-accent text-accent;
+  }
+  .order-confirmation-sparkle:last-child {
+    @apply top-6 -left-4;
+  }
+  .order-confirmation h2 {
+    @apply mb-2 text-2xl font-bold tracking-tight sm:text-3xl;
+  }
+  .order-confirmation p {
+    @apply text-sm text-muted;
+  }
+  .order-confirmation-details {
+    @apply mt-6 rounded-card border border-border bg-background px-3 text-sm sm:px-4;
+  }
+  .order-confirmation-details > div {
+    @apply flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3;
+  }
+  .order-confirmation-details > div + div {
+    @apply border-t border-dashed border-border;
+  }
+  .order-confirmation-details dd {
+    @apply font-semibold tabular-nums;
+  }
+  .order-confirmation-details > div:last-child dd {
+    @apply text-base font-bold text-primary min-[360px]:text-lg;
+  }
+  .order-confirmation-details + p {
+    @apply mt-3 mb-6 text-xs;
+  }
+  .order-confirmation .ui-button + .ui-button {
+    @apply mt-2;
+  }
+  .order-confirmation .ui-button:focus-visible {
+    @apply outline-primary;
+  }
+  @media (max-height: 560px) {
+    .order-confirmation {
+      @apply py-3;
+    }
+    .order-confirmation-icon {
+      @apply mb-1 size-16;
+    }
+    .order-confirmation h2 {
+      @apply mb-1 text-xl;
+    }
+    .order-confirmation-details {
+      @apply mt-3;
+    }
+    .order-confirmation-details > div {
+      @apply py-2;
+    }
+    .order-confirmation-details + p {
+      @apply my-2;
+    }
+  }
+  @media (max-height: 430px) {
+    .order-confirmation-icon,
+    .order-confirmation h2 + p {
+      @apply hidden;
+    }
+    .order-confirmation h2 {
+      @apply mx-7;
+    }
+    .order-confirmation .ui-icon-button {
+      @apply top-1 right-1;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .order-confirmation[open] {
+      transition: opacity 180ms ease-out, transform 180ms ease-out;
+      @starting-style {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+      }
+    }
+  }
   /* Checkout Empty State */
   .checkout-empty-state {
     @apply flex flex-col items-center gap-4 rounded-card border border-border bg-surface px-6 py-16 text-center shadow-card md:py-24;

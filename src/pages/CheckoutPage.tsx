@@ -1,15 +1,18 @@
-import { useNavigate } from "react-router";
+import { useState } from "react";
 import { Container } from "../components/ui/Container";
 import { Breadcrumb } from "../components/ui/BreadCrumb";
 import { CheckoutProducts } from "../components/checkout/CheckoutProducts";
 import { CheckoutSummary } from "../components/checkout/CheckoutSummary";
 import { CheckoutEmptyState } from "../components/checkout/CheckoutEmptyState";
+import { OrderConfirmationDialog } from "../components/checkout/OrderConfirmationDialog";
 import { useCart } from "../hooks/useCart";
 import { useAuth } from "../hooks/useAuth";
 import { createOrder } from "../services/orderService";
+import type { Order } from "../types/order";
 
 export const CheckoutPage = () => {
-  const navigate = useNavigate();
+  const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
+  const [paymentFailed, setPaymentFailed] = useState(false);
   const { user } = useAuth();
   const { cartDetails, clearCart } = useCart();
 
@@ -21,23 +24,14 @@ export const CheckoutPage = () => {
   ];
 
   const handlePayment = () => {
-    if (!user || isEmpty) return;
+    if (!user || isEmpty || confirmedOrder) return;
 
     try {
-      const order = createOrder(user.id, cartDetails);
-
-      window.alert(
-        `¡Tu pedido se ha realizado correctamente!\n\n` +
-          `Número de pedido: ${order.orderNumber}`,
-      );
-
+      setConfirmedOrder(createOrder(user.id, cartDetails));
       clearCart();
-
-      navigate("/books", { replace: true });
     } catch (error) {
       console.error("Error al registrar el pedido:", error);
-
-      window.alert("No se pudo registrar el pedido. Inténtalo nuevamente.");
+      setPaymentFailed(true);
     }
   };
 
@@ -50,13 +44,18 @@ export const CheckoutPage = () => {
           <h1>Finalizar compra</h1>
         </header>
 
-        {isEmpty && <CheckoutEmptyState />}
-
-        {!isEmpty && (
+        {confirmedOrder ? (
+          <OrderConfirmationDialog order={confirmedOrder} />
+        ) : isEmpty ? (
+          <CheckoutEmptyState />
+        ) : (
           <div className="checkout-layout">
             <CheckoutProducts items={cartDetails} />
 
-            <CheckoutSummary onPayment={handlePayment} />
+            <CheckoutSummary
+              onPayment={handlePayment}
+              paymentFailed={paymentFailed}
+            />
           </div>
         )}
       </Container>
